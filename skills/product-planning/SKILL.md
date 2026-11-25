@@ -43,12 +43,39 @@ Record the answers in the epic. Unresolved ones go in **Open Questions**.
 
 **Slice it into stories** vertically: each story is independently deliverable, accepted on its own on working software, and small enough for one focused pass through the later stages. Thin slices from the user's side, not layers of the system ("show the login form" — not "add the users table").
 
+### Slicing
+
+The test for a slice: **once the story is deployed, can the PM use the software to do something they couldn't do before, and judge it against the acceptance criteria?** If the PM would have to read code, a database or logs to tell whether it's done, it's a layer, not a slice.
+
+Ways to cut a feature thinner while keeping every slice vertical:
+
+- **By workflow step** — "add an item to the cart" before "check out".
+- **Happy path first** — the main scenario in one story, each edge case or error that matters in its own.
+- **Simple rule before complex rules** — flat shipping before shipping by weight and region.
+- **One kind of data at a time** — card payments before gift cards; one file format before the rest.
+- **Crude before polished** — a plain list before sorting, filtering and paging.
+
+**Setup isn't a story.** A database, a framework, CI, an API client or a deploy pipeline goes into the first thin slice that needs it. That first slice can be a walking skeleton: the smallest feature that runs end to end through every layer it touches. Never write "Set up …", "Add the … table" or "Build the … API" stories.
+
+**Layers are tasks, not stories.** The schema, the endpoint, the UI component are real work, but they're how a story gets built. Redesign System breaks each story into tasks in its **Implementation Plan**, and that's where layer work belongs. If a proposed story reads like a task, find the user-facing story it serves and fold it in.
+
+**The exception is Characterize stories.** They change no behavior, so there's nothing new for the PM to try. The PM agrees to them here, and the developer's review of their evals in Update Evals completes them.
+
 For each story, write:
 
-- **Narrative** — "As a [role], I want [goal], so that [benefit]."
-- **Acceptance Criteria** — Gherkin scenarios: the happy path, then the edge cases that matter. These are what the PM will check at acceptance and what the evals will be written from, so make them concrete enough to test.
+- **Narrative** — "As a [role], I want [goal], so that [benefit]." The role is someone who uses the product: a shopper, an admin, a partner system calling its API. Never "a developer" or "the system".
+- **Acceptance Criteria** — Gherkin scenarios: the happy path, then the edge cases that matter. These are what the PM will check at acceptance and what the evals will be written from, so make them concrete enough to test. Each **Then** says what the user sees, gets or can now do ("Then they see their dashboard"), not what happens inside the system ("Then a row is saved in users").
 
 Leave **EARS Specifications** and **Implementation Plan** empty; later stages fill them.
+
+**Check every story before presenting them.** For each story apart from a Characterize story, confirm that:
+
+1. its role is a user of the product;
+2. every **Then** describes something a user can see or do;
+3. it passes the slice test above;
+4. it doesn't depend on a later story to be usable.
+
+Re-slice any story that fails. If an epic can't be sliced so that every story passes, raise an issue rather than writing a layer story.
 
 Present all the proposed stories to the PM and developers before writing the files. They may split, merge, reorder or cut. Then create them in `docs/epics/<epic>/`, numbered in steps of 10, and link each from the epic's **Resulting Stories**.
 
@@ -77,6 +104,6 @@ Then put it back in the backlog so the stages run again:
 
 Use the epic's **Open Questions** (see `references/working-agreements.md`) when:
 
-- an epic can't be split into stories that can each be accepted on their own;
+- an epic can't be split into stories that can each be accepted on their own, or only by writing a setup or layer story;
 - a story's acceptance criteria are too vague to write evals from;
 - the epic depends on something that doesn't exist and nobody owns.

@@ -37,4 +37,4 @@ The new or changed evals will fail at this point. That's expected. The next two 
 
 ## Raising Issues
 
-Developers and Agents can raise an issue when it detects a problem. Like when the top story depends on work that hasn't been completed or when the story conflicts with an existing eval.
+Developers and Agents can raise an issue when it detects a problem. Like when the top story depends on work that hasn't been completed or when the story conflicts with an existing eval. Or when a story adds no end-to-end eval: then the product manager will have nothing to try at Acceptance, so the story probably isn't a vertical slice.

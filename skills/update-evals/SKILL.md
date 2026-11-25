@@ -96,4 +96,5 @@ In the story's **Issues** section (see `references/working-agreements.md`) when:
 - the top story depends on work that hasn't been done;
 - the story conflicts with an existing invariant;
 - it needs a contract changed with a system the team doesn't own;
-- the acceptance criteria are too vague to turn into evals.
+- the acceptance criteria are too vague to turn into evals;
+- the story adds or changes no end-to-end eval, and isn't a Characterize story, a story that only removes functionality, or a story whose user is another system calling the product's API (its contract evals are what that user sees). A story with only invariants, monitors or contracts with systems the product calls usually isn't a vertical slice, and the PM will have nothing to try at Acceptance. Offer to send it back to `product-planning` to be re-sliced.

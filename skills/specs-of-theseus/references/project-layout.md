@@ -63,8 +63,10 @@ Stored in a folder named after the epic, numbered in steps of 10 — `0010`, `00
 
 ## Narrative
 As a [role], I want [goal], so that [benefit].
+<!-- The role uses the product: never "a developer" or "the system". -->
 
 ## Acceptance Criteria
+<!-- Each Then says what the user sees or can do, so the PM can check it on working software. -->
 ```gherkin
 Feature: Login form
 
