@@ -5,6 +5,10 @@
 @font-face{font-family:Both;src:url(/specs_of_theseus/fonts/theseus-emoji.woff2) format("woff2")}
 @font-face{font-family:Colr;src:url(colronly.woff2) format("woff2")}
 @font-face{font-family:Svg;src:url(svgonly.woff2) format("woff2")}
+@font-face{font-family:Sbix;src:url(sbix.woff2) format("woff2")}
+@font-face{font-family:Colr0;src:url(colr0.woff2) format("woff2")}
+@font-face{font-family:PickS;src:url(sbix.woff2) format("woff2") tech(color-sbix),url(colronly.woff2) format("woff2") tech(color-COLRv1),url(colr0.woff2) format("woff2")}
+@font-face{font-family:PickC;src:url(colronly.woff2) format("woff2") tech(color-COLRv1),url(sbix.woff2) format("woff2") tech(color-sbix),url(colr0.woff2) format("woff2")}
 @font-face{font-family:Pick;src:url(colronly.woff2) format("woff2") tech(color-COLRv1),url(svgonly.woff2) format("woff2") tech(color-SVG)}
 body{font-family:"Noto Sans",sans-serif;background:#fff;color:#111;margin:16px;font-size:15px}
 .e{font-size:34px;line-height:1.2} .e span{font-family:monospace;font-size:14px}
@@ -22,12 +26,22 @@ p{margin:.2em 0 1em} code{font-size:13px}
 <div class=e style="font-family:Pick,monospace">🧭📐🪚🐙⚙️</div>
 <p>E. Site font inside SVG text, like the diagrams</p>
 <svg width="260" height="50"><text x="4" y="38" style="font-family:Both,monospace;font-size:34px">🧭📐🪚🐙⚙️</text></svg>
+<p>G. sbix: PNG images, Apple's own emoji format</p>
+<div class=e style="font-family:Sbix,monospace">🧭📐🪚🐙⚙️</div>
+<p>H. COLRv0: flat colours, no gradients</p>
+<div class=e style="font-family:Colr0,monospace">🧭📐🪚🐙⚙️</div>
+<p>I. Picks sbix first, then COLRv1, then COLRv0</p>
+<div class=e style="font-family:PickS,monospace">🧭📐🪚🐙⚙️</div>
+<p>J. Picks COLRv1 first, then sbix, then COLRv0</p>
+<div class=e style="font-family:PickC,monospace">🧭📐🪚🐙⚙️</div>
+<p>K. sbix inside SVG text, like the diagrams</p>
+<svg width="260" height="50"><text x="4" y="38" style="font-family:Sbix,monospace;font-size:34px">🧭📐🪚🐙⚙️</text></svg>
 <p>F. System emoji, for comparison</p>
 <div class=e style="font-family:system-ui">🧭📐🪚🐙⚙️</div>
 <p>This line is Noto Sans if web fonts load: <b>gt ag</b>. <span style="font-family:system-ui">This is the system font: <b>gt ag</b>.</span></p>
 <pre id=o style="white-space:pre-wrap;font-size:12px"></pre>
 <script>
 document.fonts.ready.then(()=>{o.textContent=
-'COLRv1 tech: '+CSS.supports('font-tech(color-COLRv1)')+'\nSVG tech: '+CSS.supports('font-tech(color-SVG)')+
+'COLRv1 tech: '+CSS.supports('font-tech(color-COLRv1)')+'\nSVG tech: '+CSS.supports('font-tech(color-SVG)')+'\nsbix tech: '+CSS.supports('font-tech(color-sbix)')+'\nCOLRv0 tech: '+CSS.supports('font-tech(color-COLRv0)')+
 '\nFonts: '+[...document.fonts].map(f=>f.family.replace(/"/g,'')+'='+f.status).join(', ')+'\n'+navigator.userAgent})
 </script></body></html>
