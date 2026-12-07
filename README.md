@@ -95,6 +95,8 @@ npm install -g github:infews/pele-laka
 
 Google Chrome is optional; the build uses it only for PNG copies, which aren't committed.
 
+The role emoji (🧭 📐 🪚 🐙 ⚙️) come from `site/static/fonts/theseus-emoji.woff2`, a 12 KB font of just those five cut from Noto Color Emoji, because Google Fonts' Noto Color Emoji doesn't draw in Safari on iOS. To use another emoji, add its code point to `EMOJI` in `bin/build-emoji-font` and run it (needs python3 and the network).
+
 ## Ruby
 
 The scripts in `bin/` need Ruby 4, pinned in `.ruby-version`. chruby picks it up in an interactive shell. Anywhere chruby doesn't load — CI, editor tasks, agents' shells — the system Ruby runs instead and the scripts fail, so run them through chruby:

@@ -52,8 +52,14 @@ html.dark .content .diagram { border-color: rgb(255 255 255 / 0.1); }
 /* ─── Type ────────────────────────────────────────────────────────────
    Noto, to match the diagrams: Noto Sans for text, Noto Serif for headings,
    on a smaller scale than Hextra's. The fonts load in layouts/_partials/custom/head-end.html. */
+/* The role emoji, from a font of just those five (bin/build-emoji-font). */
+@font-face {
+  font-family: "Theseus Emoji";
+  src: url("/specs_of_theseus/fonts/theseus-emoji.woff2") format("woff2");
+  font-display: swap;
+}
 :root {
-  --hx-font-sans: "Noto Sans", "Noto Color Emoji", system-ui, sans-serif;
+  --hx-font-sans: "Noto Sans", "Theseus Emoji", system-ui, sans-serif;
   --hx-font-mono: "Noto Sans Mono", ui-monospace, Menlo, monospace;
   --sot-font-serif: "Noto Serif", Georgia, serif;
 }

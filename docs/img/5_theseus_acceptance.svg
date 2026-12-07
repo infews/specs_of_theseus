@@ -25,7 +25,17 @@
  *   Remove the @import below if you self-host Plex (e.g. via @fontsource).
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* The role emoji (🧭 📐 🪚 🐙 ⚙️) come from a small font of just those five, cut from
+   Noto Color Emoji by bin/build-emoji-font. Google's Noto Color Emoji doesn't draw
+   in Safari on iOS. The URL is from the site root, so it works both in a diagram
+   opened on its own and in one inlined into a page. */
+@font-face {
+  font-family: "Theseus Emoji";
+  src: url('/specs_of_theseus/fonts/theseus-emoji.woff2') format("woff2");
+  font-display: swap;
+}
 
 /* ─── Utility ────────────────────────────────────────────────────────────────────── */
 
@@ -39,7 +49,7 @@
    them from there), and so your own CSS can override them on any ancestor. */
 
 :root {
-  --pele-font: "Noto Sans", "Noto Color Emoji", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pele-font: "Noto Sans", "Theseus Emoji", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pele-font-mono: "Noto Sans Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --pele-title-weight: 600;
   --pele-heading-weight: 600;
