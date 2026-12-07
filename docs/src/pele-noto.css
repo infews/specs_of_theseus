@@ -27,12 +27,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 /* The role emoji (🧭 📐 🪚 🐙 ⚙️) come from a small font of just those five, cut from
-   Noto Color Emoji by bin/build-emoji-font. Google's Noto Color Emoji doesn't draw
-   in Safari on iOS. The URL is from the site root, so it works both in a diagram
+   Noto Color Emoji by bin/build-emoji-font, in three colour formats; each browser
+   takes the first it says it draws (tech). Google's Noto Color Emoji doesn't draw
+   in Safari on iOS. The URLs is from the site root, so it works both in a diagram
    opened on its own and in one inlined into a page. */
 @font-face {
   font-family: "Theseus Emoji";
-  src: url('/specs_of_theseus/fonts/theseus-emoji.woff2') format("woff2");
+  src: url("/specs_of_theseus/fonts/theseus-emoji-colrv1.woff2") format("woff2") tech(color-COLRv1),
+       url("/specs_of_theseus/fonts/theseus-emoji-sbix.woff2") format("woff2") tech(color-sbix),
+       url("/specs_of_theseus/fonts/theseus-emoji-colrv0.woff2") format("woff2");
   font-display: swap;
 }
 

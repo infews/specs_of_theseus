@@ -95,7 +95,7 @@ npm install -g github:infews/pele-laka
 
 Google Chrome is optional; the build uses it only for PNG copies, which aren't committed.
 
-The role emoji (🧭 📐 🪚 🐙 ⚙️) come from `site/static/fonts/theseus-emoji.woff2`, a 12 KB font of just those five cut from Noto Color Emoji, because Google Fonts' Noto Color Emoji doesn't draw in Safari on iOS. To use another emoji, add its code point to `EMOJI` in `bin/build-emoji-font` and run it (needs python3 and the network).
+The role emoji (🧭 📐 🪚 🐙 ⚙️) come from small fonts of just those five, cut from Noto Color Emoji, in `site/static/fonts/`, because Google Fonts' Noto Color Emoji doesn't draw in Safari on iOS. There is one font per colour format (COLRv1 for Chrome and Firefox, sbix for Safari, COLRv0 for anything else), and the CSS lets each browser pick one it can draw. To use another emoji, add its code point to `EMOJI` in `bin/build-emoji-font` and run it (needs python3 and the network).
 
 ## Ruby
 

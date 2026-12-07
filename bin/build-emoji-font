@@ -1,10 +1,12 @@
 #!/bin/sh
-# Builds site/static/fonts/theseus-emoji.woff2: a font of only the emoji the
-# docs and diagrams use, cut from Google's Noto Color Emoji artwork.
+# Builds the role emoji fonts in site/static/fonts/: only the emoji the docs
+# and diagrams use, cut from Google's Noto Color Emoji artwork, in three colour
+# formats. The CSS lists them with tech() so each browser takes one it draws:
 #
-# Google Fonts' Noto Color Emoji doesn't draw in Safari on iOS, which can't
-# read its colour format (COLRv1). This font carries each emoji twice: as
-# COLRv1 for Chrome and Firefox, and as SVG for Safari.
+#   theseus-emoji-colrv1.woff2  COLRv1, vector: Chrome, Firefox
+#   theseus-emoji-sbix.woff2    sbix, PNG images: Safari, which draws COLRv1
+#                               garbled and, from iOS 27, SVG glyphs not at all
+#   theseus-emoji-colrv0.woff2  COLRv0, flat colours: anything else
 #
 # To change the set, edit EMOJI (code points, without the FE0F selector) and
 # rerun. Needs python3 and the network; the tools go in a temporary virtualenv.
@@ -13,7 +15,8 @@ set -eu
 EMOJI="1f9ed 1f4d0 1fa9a 1f419 2699"   # 🧭 📐 🪚 🐙 ⚙️
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-out="$root/site/static/fonts/theseus-emoji.woff2"
+out="$root/site/static/fonts"
+mkdir -p "$out"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
@@ -28,54 +31,37 @@ for cp in $EMOJI; do
 done
 
 cd "$work"
-nanoemoji --color_format glyf_colr_1 --family "Theseus Emoji" \
-  --output_file colr.ttf --build_dir colr svg/*.svg >/dev/null 2>&1
-nanoemoji --color_format picosvg --family "Theseus Emoji" \
-  --output_file svg.ttf --build_dir svg-build svg/*.svg >/dev/null 2>&1
+for format in colrv1:glyf_colr_1 sbix:sbix colrv0:glyf_colr_0; do
+  name=${format%%:*}
+  nanoemoji --color_format "${format#*:}" --family "Theseus Emoji" \
+    --output_file "$name.ttf" --build_dir "build-$name" svg/*.svg >/dev/null 2>&1
 
-# Copy the SVG table into the COLRv1 font. The two builds number their glyphs
-# differently, so give each SVG document its glyph's number in the COLR font.
-python3 - "$out" <<'EOF'
-import re, sys
+  # Map the emoji variation selector (FE0F, as in ⚙️) to an empty glyph and
+  # declare each emoji + FE0F, so browsers don't fall back to the system's
+  # emoji for the pair. Then compress to WOFF2.
+  python3 - "build-$name/$name.ttf" "$out/theseus-emoji-$name.woff2" <<'EOF'
+import sys
 from fontTools.ttLib import TTFont
-
-colr = TTFont("colr/colr.ttf")
-svg = TTFont("svg-build/svg.ttf")
-gid = {name: i for i, name in enumerate(colr.getGlyphOrder())}
-order = svg.getGlyphOrder()
-
-docs = []
-for doc, first, last in svg["SVG "].docList:
-    for old in range(first, last + 1):
-        new = gid[order[old]]
-        text = re.sub(r"glyph(\d+)\b",
-                      lambda m: f"glyph{new}" if int(m.group(1)) == old else f"other{m.group(1)}",
-                      doc)
-        docs.append((text, new, new))
-svg["SVG "].docList = sorted(docs, key=lambda d: d[1])
-colr["SVG "] = svg["SVG "]
-
-# Map the emoji variation selector (FE0F, as in ⚙️) to an empty glyph, and
-# declare each emoji + FE0F, so Safari doesn't fall back to Apple's emoji for
-# the pair.
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 from fontTools.ttLib.tables._g_l_y_f import Glyph
-colr.setGlyphOrder(colr.getGlyphOrder() + ["uniFE0F"])
-colr["glyf"].glyphs["uniFE0F"] = Glyph()
-colr["glyf"].glyphOrder = colr.getGlyphOrder()
-colr["hmtx"].metrics["uniFE0F"] = (0, 0)
-colr["maxp"].numGlyphs = len(colr.getGlyphOrder())
-emoji = [cp for cp in colr.getBestCmap() if cp > 0x20]
-for table in colr["cmap"].tables:
+
+font = TTFont(sys.argv[1])
+font.setGlyphOrder(font.getGlyphOrder() + ["uniFE0F"])
+font["glyf"].glyphs["uniFE0F"] = Glyph()
+font["glyf"].glyphOrder = font.getGlyphOrder()
+font["hmtx"].metrics["uniFE0F"] = (0, 0)
+font["maxp"].numGlyphs = len(font.getGlyphOrder())
+emoji = [cp for cp in font.getBestCmap() if cp > 0x20]
+for table in font["cmap"].tables:
     if table.isUnicode():
         table.cmap[0xFE0F] = "uniFE0F"
 uvs = CmapSubtable.newSubtable(14)
 uvs.platformID, uvs.platEncID, uvs.language = 0, 5, 0xFF
 uvs.cmap = {}
 uvs.uvsDict = {0xFE0F: [(cp, None) for cp in sorted(emoji)]}
-colr["cmap"].tables.append(uvs)
-colr.flavor = "woff2"
-colr.save(sys.argv[1])
+font["cmap"].tables.append(uvs)
+font.flavor = "woff2"
+font.save(sys.argv[2])
 EOF
-
-echo "wrote $out ($(wc -c < "$out" | tr -d ' ') bytes)"
+  echo "wrote $out/theseus-emoji-$name.woff2 ($(wc -c < "$out/theseus-emoji-$name.woff2" | tr -d ' ') bytes)"
+done
