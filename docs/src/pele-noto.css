@@ -250,11 +250,80 @@
   --plex-moved-halo: color-mix(in srgb, var(--plex-tone) var(--plex-tone-cluster-mix), var(--pele-bg));
 }
 .pele .pele-cluster-title > .pele-cluster-label {
-  fill: var(--plex-moved-title, var(--pele-muted));
+  fill: var(--plex-moved-title, var(--pele-fg));
 }
 .pele .pele-cluster-title > text:not(.pele-cluster-label) {
   stroke: var(--plex-moved-halo, color-mix(in srgb, var(--pele-surface-alt) 50%, var(--pele-bg)));
 }
 
-/* Per diagram: one line for each moved title of a toned subgraph, by its id. */
-.pele .pele-cluster-title[data-id="RS"] { --plex-tone: var(--pele-series-3); }
+
+/* ─── Owners ─────────────────────────────────────────────────────────────────────── */
+/* Specs of Theseus colours each activity by the role that owns it:
+     class A,B own-pm        PM          plum     🧭
+     class C own-design      Designer    amber    📐
+     class D own-dev         Developer   navy     🪚
+     class E own-agent       Agent       teal     🐙
+     class F own-auto        Automation  dashed outline, no fill   ⚙️
+     class Prod stage        a stage: a plain grey box, so the owners' colours stand out
+     class K key             a legend entry (docs/src/key.mmd)
+   An activity's label is its name in bold, then the roles' emoji, owner first:
+     A[["`**Choose Epic**
+         🧭`"]]
+   The fills are the same in light and dark mode, with white text. In dark mode the
+   outline is a lighter shade, so the box stands off the page. Every fill is at least
+   4.5:1 against white. */
+
+:root {
+  --own-pm-fill:     #6b2a68;
+  --own-pm-line:     #d88fd3;
+  --own-design-fill: #9a6a00;
+  --own-design-line: #f1c21b;
+  --own-dev-fill:    #0b3d91;
+  --own-dev-line:    #78a9ff;
+  --own-agent-fill:  #00585a;
+  --own-agent-line:  #3ddbd9;
+  --own-auto-line:   light-dark(#6f6f6f, #a8a8a8);
+  --own-stroke-width: 1.5px;
+}
+.pele .own-pm     { --own-fill: var(--own-pm-fill);     --own-line: var(--own-pm-line); }
+.pele .own-design { --own-fill: var(--own-design-fill); --own-line: var(--own-design-line); }
+.pele .own-dev    { --own-fill: var(--own-dev-fill);    --own-line: var(--own-dev-line); }
+.pele .own-agent  { --own-fill: var(--own-agent-fill);  --own-line: var(--own-agent-line); }
+
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) > :not(text, [fill="none"]) {
+  fill: var(--own-fill);
+}
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) > :not(text) {
+  stroke: light-dark(var(--own-fill), var(--own-line));
+  stroke-width: var(--own-stroke-width);
+}
+/* The side bars of a [[ ]] box, drawn as lines over the fill. */
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) > path[fill="none"] {
+  stroke: color-mix(in srgb, #fff 45%, var(--own-fill));
+}
+/* Solid white, not translucent: a translucent fill would fade the emoji too. */
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) .pele-label {
+  fill: #fff;
+}
+
+.pele .pele-node.own-auto > :not(text, [fill="none"]) {
+  fill: var(--pele-bg);
+}
+.pele .pele-node.own-auto > :not(text) {
+  stroke: var(--own-auto-line);
+  stroke-width: var(--own-stroke-width);
+  stroke-dasharray: 5 3;
+}
+
+.pele .pele-node.key .pele-label {
+  font-weight: var(--pele-bold-weight);
+}
+
+.pele .pele-cluster.stage > rect {
+  fill: var(--pele-surface);
+  fill-opacity: 1;
+  stroke: var(--pele-border);
+}
+.pele .pele-cluster.stage > .pele-cluster-label {
+  fill: var(--pele-fg);
+}

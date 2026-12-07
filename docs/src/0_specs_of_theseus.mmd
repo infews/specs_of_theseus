@@ -8,16 +8,16 @@ flowchart TD
     %% The order of edges below sets the layout. Several are placed to keep edges from
     %% crossing; re-check the render after moving any.
 
-    subgraph Key
-        Key_Roles["🧑🏻‍🎨#8194;Designer \n 🧑🏾‍⚖️#8194;Product Manager \n 🧑🏼‍💻#8194;Developer \n 🧞#8194;Agent \n ⚙#8194;Automation"]
-    end
-
     %% Box shapes: [[ ]] = a work activity, [ ] = choosing or bookkeeping.
     subgraph Prod["Product Planning"]
-        PP_Prioritize_Ideas[🧑🏻‍🎨 🧑🏾‍⚖️#8194;Prioritize Ideas]
-        PP_Choose_Epic[🧑🏾‍⚖️#8194;Choose Epic]
-        PP_Break_Down_Epic[[🧑🏾‍⚖️ 🧑🏼‍💻 🧞#8194;Break Down Epic]]
-        PP_Prioritize_Stories[[🧑🏾‍⚖️ 🧑🏼‍💻 🧞#8194;Prioritize Stories]]
+        PP_Prioritize_Ideas["`**Prioritize Ideas**
+            🧭  ·  📐`"]
+        PP_Choose_Epic["`**Choose Epic**
+            🧭`"]
+        PP_Break_Down_Epic[["`**Break Down Epic**
+            🧭  ·  🪚  ·  🐙`"]]
+        PP_Prioritize_Stories[["`**Prioritize Stories**
+            🧭  ·  🪚  ·  🐙`"]]
     end
 
     PP_Start:::hidden-->|Ideas|PP_Prioritize_Ideas
@@ -29,18 +29,26 @@ flowchart TD
     UE_Choose_Story-->|Story|UE_Update_Evals
 
     subgraph Acceptance
-        Acc_Deploy[[⚙#8194;Deploy]]
-        Acc_Accept[[🧑🏾‍⚖️#8194;Accept or Reject]]
-        Acc_Release[[🧑🏾‍⚖️ ⚙#8194;Release]]
+        Acc_Deploy[["`**Deploy**
+            ⚙️`"]]
+        Acc_Accept[["`**Accept or Reject**
+            🧭`"]]
+        Acc_Release[["`**Release**
+            🧭  ·  ⚙️`"]]
     end
 
     Acc_Accept-.->|Rejected \n Story|PP_Prioritize_Stories
 
     subgraph UE[Update Evals]
-        UE_Choose_Story[🧑🏼‍💻 🧞#8194;Choose Story \n from Top of Backlog]
+        UE_Choose_Story["`**Choose Story**
+            **from Top of Backlog**
+            🪚  ·  🐙`"]
         UE_Repo:::hidden
-        UE_Update_Evals[[🧑🏼‍💻 🧞#8194;Update Evals]]
-        UE_Review[[🧑🏼‍💻#8194;Review Evals \n & Tests]]
+        UE_Update_Evals[["`**Update Evals**
+            🪚  ·  🐙`"]]
+        UE_Review[["`**Review Evals**
+            **& Tests**
+            🪚`"]]
     end
 
     UE_Repo-->|Current Evals|UE_Update_Evals
@@ -52,9 +60,12 @@ flowchart TD
     UE_Review-->|Story|RS_Redesign
 
     subgraph RS[Redesign System]
-        RS_Redesign[[🧞#8194;Redesign System]]
-        RS_Add_Tasks[[🧞#8194;Add Tasks to Story]]
-        RS_Review[[🧑🏼‍💻 🧞#8194;Review Tasks]]
+        RS_Redesign[["`**Redesign System**
+            🐙`"]]
+        RS_Add_Tasks[["`**Add Tasks to Story**
+            🐙`"]]
+        RS_Review[["`**Review Tasks**
+            🪚  ·  🐙`"]]
         RS_Repo:::hidden
     end
         
@@ -65,50 +76,62 @@ flowchart TD
     RS_Redesign-->|Story|RS_Add_Tasks
 
     RS_Add_Tasks-->|Story with \n Tasks|RS_Review
+    RS_Review-.->|Requested \n Changes|RS_Redesign
     RS_Review --> |Story with \n Tasks| Dev_Pick_Task
 
-    subgraph Dev[🧑🏼‍💻#8194;Development]
-        Dev_Tag_Repo[🧞#8194;Tag Repo]
+    subgraph Dev[🪚#8194;Development]
+        Dev_Tag_Repo["`**Tag Repo**
+            🐙`"]
         Dev_Repo:::hidden
-        Dev_Pick_Task[🧞#8194;Pick Next Task]
-        Dev_Red_Green_Refactor[[🧞#8194;Red/Green/Refactor \n in Subsystems]]
-        Dev_Property_Tests[[🧞#8194;Migrate to \n Property Testing]]
-        Dev_Run_Evals[[🧞#8194;Run Full \n Eval Suite]]
-        Dev_Complete[🧞#8194;Complete Story]
-        Dev_Mutation_Tests[[🧞#8194;Run Mutation Tests]]
-        Dev_Checks[[🧞#8194;Run Controls \n & Checks]]
+        Dev_Pick_Task["`**Pick Next Task**
+            🐙`"]
+        Dev_Red_Green_Refactor[["`**Red/Green/Refactor**
+            **in Subsystems**
+            🐙`"]]
+        Dev_Property_Tests[["`**Migrate to**
+            **Property Testing**
+            🐙`"]]
+        Dev_Run_Evals[["`**Run Full**
+            **Eval Suite**
+            🐙`"]]
+        Dev_Complete["`**Complete Story**
+            🐙`"]
+        Dev_Mutation_Tests[["`**Run Mutation Tests**
+            🐙`"]]
+        Dev_Checks[["`**Run Controls**
+            **& Checks**
+            🐙`"]]
     end
 
     %% Declared before Task so the two don't cross.
     Dev_Run_Evals-->|Passing Evals|Dev_Pick_Task
     Dev_Pick_Task-->|Task|Dev_Red_Green_Refactor
     Dev_Red_Green_Refactor-->|Subsystems \n Code & Tests|Dev_Property_Tests
-    Dev_Property_Tests-->|Failing \n Property Tests|Dev_Red_Green_Refactor
+    Dev_Property_Tests-.->|Failing \n Property Tests|Dev_Red_Green_Refactor
     Dev_Property_Tests-->|Subsystems \n Code & Tests|Dev_Run_Evals
 
-    Dev_Run_Evals-->|Failing Evals|Dev_Red_Green_Refactor
+    Dev_Run_Evals-.->|Failing Evals|Dev_Red_Green_Refactor
 
     Dev_Pick_Task-->|Empty \n Task List|Dev_Complete
 
     Dev_Complete-->|Story's \n Subsystems|Dev_Mutation_Tests
-    Dev_Mutation_Tests-->|Survivors|Dev_Red_Green_Refactor
+    Dev_Mutation_Tests-.->|Survivors|Dev_Red_Green_Refactor
     Dev_Mutation_Tests-->|Subsystems \n Code & Tests|Dev_Checks
 
-    Dev_Checks-->|Failing Checks|Dev_Red_Green_Refactor
+    Dev_Checks-.->|Failing Checks|Dev_Red_Green_Refactor
     Dev_Checks-->|Passing Checks|Dev_Tag_Repo
 
     Dev_Repo-->|Code|Dev_Tag_Repo
     Acc_Deploy-->|Empty \n Work \n Queue|UE_Choose_Story
-    Dev_Tag_Repo-->|Tagged \n Story|Acc_Deploy
+    Dev_Tag_Repo-->|Code \n Tagged \n in Repo|Acc_Deploy
     Acc_Deploy-->|Working \n Software|Acc_Accept
     Acc_Accept-->|Accepted \n Story|Acc_Release
     Acc_Release-->|New Functionality|Acc_Stop:::hidden
 
-  %% Box colours: tone-7 = people and agent together, tone-6 = agent alone, none = people only.
-  class PP_Break_Down_Epic,PP_Prioritize_Stories,UE_Choose_Story,UE_Update_Evals,RS_Review tone-7
-  class RS_Redesign,RS_Add_Tasks,Dev_Pick_Task,Dev_Red_Green_Refactor,Dev_Property_Tests,Dev_Run_Evals,Dev_Complete,Dev_Mutation_Tests,Dev_Checks,Dev_Tag_Repo tone-6
-  class Prod tone-1
-  class UE tone-2
-  class RS,Key tone-3
-  class Dev tone-8
-  class Acceptance tone-5
+  %% Box colours: each box is filled with the colour of the role that owns it, the
+  %% first emoji under its name. The legend is docs/src/key.mmd.
+  class PP_Prioritize_Ideas,PP_Choose_Epic,PP_Break_Down_Epic,PP_Prioritize_Stories,Acc_Accept,Acc_Release own-pm
+  class UE_Choose_Story,UE_Update_Evals,UE_Review,RS_Review own-dev
+  class RS_Redesign,RS_Add_Tasks,Dev_Tag_Repo,Dev_Pick_Task,Dev_Red_Green_Refactor,Dev_Property_Tests,Dev_Run_Evals,Dev_Complete,Dev_Mutation_Tests,Dev_Checks own-agent
+  class Acc_Deploy own-auto
+  class Prod,Acceptance,UE,RS,Dev stage

@@ -22,14 +22,14 @@ Keep these in mind at every stage; the stage skills assume them.
 
 | Stage | Steps (the boxes in the diagram) | Skill |
 |---|---|---|
-| Adopting an Existing Project (once per project, to set it up) | Survey Project 🧑🏼‍💻 🧞 → Record Tools 🧑🏼‍💻 🧞 → Mark Subsystems 🧞 → Write Adoption Epic 🧑🏾‍⚖️ 🧑🏼‍💻 🧞; its stories then go through Prioritize Stories and Update Evals (Write Evals ⇄ Run Evals → Review Evals & Tests → Complete Story) | `adopt-project` |
-| Product Planning | Prioritize Ideas 🧑🏻‍🎨 🧑🏾‍⚖️ → Choose Epic 🧑🏾‍⚖️ → Break Down Epic 🧑🏾‍⚖️ 🧑🏼‍💻 🧞 → Prioritize Stories 🧑🏾‍⚖️ 🧑🏼‍💻 🧞 | `product-planning` |
-| Update Evals | Choose Story from Top of Backlog 🧑🏼‍💻 🧞 → Update Evals 🧑🏼‍💻 🧞 → Review Evals & Tests 🧑🏼‍💻 | `update-evals` |
-| Redesign System | Redesign System 🧞 → Add Tasks to Story 🧞 → Review Tasks 🧑🏼‍💻 🧞 | `redesign-system` |
-| Development (🧑🏼‍💻 oversees) | per task: Pick Next Task → Red/Green/Refactor in Subsystems → Migrate to Property Testing → Run Full Eval Suite; then Complete Story → Run Mutation Tests → Run Controls & Checks → Tag Repo — all 🧞 | `develop-story` |
-| Acceptance | Deploy ⚙ → Accept or Reject 🧑🏾‍⚖️ → Release 🧑🏾‍⚖️ ⚙ | none: this depends on the team's own process |
+| Adopting an Existing Project (once per project, to set it up) | Survey Project 🪚 🐙 → Record Tools 🪚 🐙 → Mark Subsystems 🐙 → Write Adoption Epic 🧭 🪚 🐙; its stories then go through Prioritize Stories and Update Evals (Write Evals ⇄ Run Evals → Review Evals & Tests → Complete Story) | `adopt-project` |
+| Product Planning | Prioritize Ideas 🧭 📐 → Choose Epic 🧭 → Break Down Epic 🧭 🪚 🐙 → Prioritize Stories 🧭 🪚 🐙 | `product-planning` |
+| Update Evals | Choose Story from Top of Backlog 🪚 🐙 → Update Evals 🪚 🐙 → Review Evals & Tests 🪚 | `update-evals` |
+| Redesign System | Redesign System 🐙 → Add Tasks to Story 🐙 → Review Tasks 🪚 🐙 | `redesign-system` |
+| Development (🪚 oversees) | per task: Pick Next Task → Red/Green/Refactor in Subsystems → Migrate to Property Testing → Run Full Eval Suite; then Complete Story → Run Mutation Tests → Run Controls & Checks → Tag Repo — all 🐙 | `develop-story` |
+| Acceptance | Deploy ⚙ → Accept or Reject 🧭 → Release 🧭 ⚙ | none: this depends on the team's own process |
 
-🧑🏻‍🎨 designer · 🧑🏾‍⚖️ product manager · 🧑🏼‍💻 developer · 🧞 agent · ⚙ automation. A step without 🧞 belongs to people: don't do it for them.
+📐 designer · 🧭 product manager · 🪚 developer · 🐙 agent · ⚙ automation. A step without 🐙 belongs to people: don't do it for them.
 
 ## Find where the work is
 

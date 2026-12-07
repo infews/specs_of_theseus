@@ -13,7 +13,7 @@ The stage has three steps, each a box in the Specs of Theseus diagram. In the fi
 
 Read `references/evals.md` before writing any eval. It has the four kinds, the EARS patterns and the ID format.
 
-## 1. Choose Story from Top of Backlog 🧑🏼‍💻 🧞
+## 1. Choose Story from Top of Backlog 🪚 🐙
 
 Start a story when the work queue is empty: no story is in Update Evals, Redesign System or Development. A story already tagged and waiting in Acceptance doesn't block the next one — Deploy is what signals the queue is empty.
 
@@ -23,7 +23,7 @@ If the backlog is empty, hand back to `product-planning` — its Choose Epic ste
 
 A story the PM rejected comes back with a note in its acceptance criteria saying why. Its earlier evals are still in `docs/evals/`; this pass changes them.
 
-## 2. Update Evals 🧑🏼‍💻 🧞
+## 2. Update Evals 🪚 🐙
 
 Starting from the story and the current evals, work through these with the developer.
 
@@ -51,7 +51,7 @@ Run them and confirm each fails for the expected reason — not a syntax error o
 
 Writing the eval tests here, with the developer, means the agent in Development never writes the tests that grade its own work.
 
-## 3. Review Evals & Tests 🧑🏼‍💻
+## 3. Review Evals & Tests 🪚
 
 Stop. This step is the developer's: they review the updated evals and, above all, the failing tests. The tests matter most — from here on they are the gate, and a weak test lets wrong code through.
 
@@ -73,9 +73,9 @@ At the end, list each eval with its decision.
 
 ## Characterize stories
 
-A "Characterize …" story describes behavior the system already has (see "Characterization" in `references/evals.md`). It comes from an "Adopt Specs of Theseus" epic, or from the top of any epic, where Break Down Epic proposed it for an area with no evals. The adoption diagram splits step 2 into a loop — **Write Evals** 🧑🏼‍💻 🧞 and **Run Evals** 🧞 — and ends with **Complete Story** 🧞 instead of going on to Redesign System.
+A "Characterize …" story describes behavior the system already has (see "Characterization" in `references/evals.md`). It comes from an "Adopt Specs of Theseus" epic, or from the top of any epic, where Break Down Epic proposed it for an area with no evals. The adoption diagram splits step 2 into a loop — **Write Evals** 🪚 🐙 and **Run Evals** 🐙 — and ends with **Complete Story** 🐙 instead of going on to Redesign System.
 
-**Write Evals** 🧑🏼‍💻 🧞 — as in step 2, with three differences:
+**Write Evals** 🪚 🐙 — as in step 2, with three differences:
 
 - **Work from the outside in.** Contracts and end-to-end first — they sit at the edges, visible without reading code. Then invariants, often found in validations, database constraints and existing tests. Then monitors, from existing dashboards and alerts.
 - **Pin current behavior.** These are characterization tests: they record what the system does, so they pass, not fail.
@@ -83,11 +83,11 @@ A "Characterize …" story describes behavior the system already has (see "Chara
 
 Also sort the area's existing tests: tag the ones that check an eval with its `@spec`; the rest become internal tests.
 
-**Run Evals** 🧞 — run the new evals' tests. A failing eval means the eval or its test doesn't match what the system does yet: go back to Write Evals and fix it. Loop until every eval passes.
+**Run Evals** 🐙 — run the new evals' tests. A failing eval means the eval or its test doesn't match what the system does yet: go back to Write Evals and fix it. Loop until every eval passes.
 
-**Review Evals & Tests** 🧑🏼‍💻 — the same as step 3: stop for the developer. Requested changes go back to Write Evals. Once they're satisfied, commit the evals and tests — but go on to Complete Story, not `redesign-system`.
+**Review Evals & Tests** 🪚 — the same as step 3: stop for the developer. Requested changes go back to Write Evals. Once they're satisfied, commit the evals and tests — but go on to Complete Story, not `redesign-system`.
 
-**Complete Story** 🧞 — once the eval-link check passes (`scripts/check-eval-links.sh`), check the story off in the epic's **Resulting Stories**. Characterize stories build nothing, so they skip Redesign System and Development. Go back to Choose Story for the next one. In an adoption epic, when no Characterize stories are left, the system is adopted, and the work queue is empty for the normal flow.
+**Complete Story** 🐙 — once the eval-link check passes (`scripts/check-eval-links.sh`), check the story off in the epic's **Resulting Stories**. Characterize stories build nothing, so they skip Redesign System and Development. Go back to Choose Story for the next one. In an adoption epic, when no Characterize stories are left, the system is adopted, and the work queue is empty for the normal flow.
 
 ## Raise an issue
 

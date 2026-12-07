@@ -1,6 +1,6 @@
 # Where Things Live
 
-Everything lives in the project's repo, under `/docs`.
+All of the specifications live in the project's repo, under `/docs`.
 
 ```
 docs/
@@ -15,8 +15,6 @@ docs/
     cart.md
 ```
 
-None of these files wrap lines. Each paragraph, list item and eval is one line, however long, and editors and viewers wrap it to fit the screen. Newlines separate paragraphs, list items, headings, table rows and code, never the words of one sentence.
-
 ## Epics and Stories
 
 Epics and stories are Markdown files in `docs/epics/`.
@@ -24,7 +22,7 @@ Epics and stories are Markdown files in `docs/epics/`.
 - **Epics** are named with a 4-digit number and a short slug: `0001-user-authentication.md`. Each new epic is linked from the index, `0000-epics.md`.
 - **Stories** live in a folder named after their epic: `0001-user-authentication/`. They are numbered in steps of 10 — `0010`, `0020`, `0030` — so stories split out or discovered later can slot in between. The numbering reflects the prioritization from the Product Planning stage.
 
-### An epic
+### An Epic
 
 ```markdown
 # User Authentication
@@ -83,7 +81,7 @@ Feature: Login form
 ## Issues
 ````
 
-A story's sections show where it is. There's no separate status to keep in sync. 
+A story's content show where it is. There's no separate status to keep in sync. 
 
 - Empty EARS Specifications means not started
 - An Implementation Plan with unchecked tasks means in Development

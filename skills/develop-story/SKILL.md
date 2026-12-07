@@ -21,15 +21,15 @@ Check the project's `CLAUDE.md` or `AGENTS.md` for a command for each step below
 
 For each unchecked task in the story's **Implementation Plan**, in order:
 
-1. **Pick Next Task** 🧞 — take the next unchecked task. Note which subsystems it touches. When the task list is empty, go to Complete Story (step 5).
+1. **Pick Next Task** 🐙 — take the next unchecked task. Note which subsystems it touches. When the task list is empty, go to Complete Story (step 5).
 
-2. **Red/Green/Refactor in Subsystems** 🧞 — write a failing test, confirm it fails for the right reason, make it pass with the simplest code, refactor while the context is fresh. Use the developer's TDD skill if one is installed (such as `superpowers:test-driven-development`). These are internal tests — including contract tests between subsystems — and may be deleted in a future redesign. Move `@subsystem` markers in the same change as the code they mark. Internal tests go under the project's test directory, like every other test.
+2. **Red/Green/Refactor in Subsystems** 🐙 — write a failing test, confirm it fails for the right reason, make it pass with the simplest code, refactor while the context is fresh. Use the developer's TDD skill if one is installed (such as `superpowers:test-driven-development`). These are internal tests — including contract tests between subsystems — and may be deleted in a future redesign. Move `@subsystem` markers in the same change as the code they mark. Internal tests go under the project's test directory, like every other test.
 
    When a task removes behavior, delete its code and the internal tests that covered it. Don't write tests that check it's gone — Run Full Eval Suite is what shows nothing else depended on it.
 
-3. **Migrate to Property Testing** 🧞 — turn the task's example tests into property tests where a rule exists. A property replaces the examples it fully covers; keep a few examples where they document behavior well. This applies only to your internal tests — eval tests already exist. Failing property tests go back to Red/Green/Refactor. See `references/property-testing.md`.
+3. **Migrate to Property Testing** 🐙 — turn the task's example tests into property tests where a rule exists. A property replaces the examples it fully covers; keep a few examples where they document behavior well. This applies only to your internal tests — eval tests already exist. Failing property tests go back to Red/Green/Refactor. See `references/property-testing.md`.
 
-4. **Run Full Eval Suite** 🧞 — every invariant, contract, end-to-end test and monitor that can run under test — the whole system, not just this story's evals. While a project is still being adopted, the existing tests run too and must pass. Failing evals go back to Red/Green/Refactor.
+4. **Run Full Eval Suite** 🐙 — every invariant, contract, end-to-end test and monitor that can run under test — the whole system, not just this story's evals. While a project is still being adopted, the existing tests run too and must pass. Failing evals go back to Red/Green/Refactor.
 
    When everything passes: check off the task, commit, and give the developer a short summary — what changed, which subsystems, anything surprising. Then go back to Pick Next Task.
 
@@ -37,13 +37,13 @@ For each unchecked task in the story's **Implementation Plan**, in order:
 
 The slower, story-wide checks run once, on the finished story. A failure in either goes back to Red/Green/Refactor — through Migrate to Property Testing and Run Full Eval Suite again — and then on through Pick Next Task, whose list is still empty, back here.
 
-5. **Complete Story** 🧞 — confirm every task is checked and the full eval suite passes. List the subsystems the story touched, from its tasks and the code that changed; that list is the scope for the next step.
+5. **Complete Story** 🐙 — confirm every task is checked and the full eval suite passes. List the subsystems the story touched, from its tasks and the code that changed; that list is the scope for the next step.
 
-6. **Run Mutation Tests** 🧞 — on the story's subsystems, and only those. Every surviving mutant is either killed by a new test (back to Red/Green/Refactor) or recorded as equivalent — a change no test could notice — with a one-line reason. If you can't tell which, raise an issue. See `references/mutation-testing.md`.
+6. **Run Mutation Tests** 🐙 — on the story's subsystems, and only those. Every surviving mutant is either killed by a new test (back to Red/Green/Refactor) or recorded as equivalent — a change no test could notice — with a one-line reason. If you can't tell which, raise an issue. See `references/mutation-testing.md`.
 
-7. **Run Controls & Checks** 🧞 — linters, type checks, security scanners, dependency audits — and the eval-link check, `scripts/check-eval-links.sh`, which confirms every eval has a test and every `@spec` tag names a real eval. Failing checks go back to Red/Green/Refactor.
+7. **Run Controls & Checks** 🐙 — linters, type checks, security scanners, dependency audits — and the eval-link check, `scripts/check-eval-links.sh`, which confirms every eval has a test and every `@spec` tag names a real eval. Failing checks go back to Red/Green/Refactor.
 
-8. **Tag Repo** 🧞 — tag the final commit with the story's path: `story/<epic>/<story>`, such as `story/0001-user-authentication/0010-login-form`. Push the tag. The tag marks where every eval passes, and it's what Deploy picks up — so only tag a green commit.
+8. **Tag Repo** 🐙 — tag the final commit with the story's path: `story/<epic>/<story>`, such as `story/0001-user-authentication/0010-login-form`. Push the tag. The tag marks where every eval passes, and it's what Deploy picks up — so only tag a green commit.
 
 Tell the developer the story is complete and tagged, with a short summary of the mutation testing — survivors killed, and any equivalent mutants recorded. The tagged story now goes to the team's Acceptance process, which is outside these skills. Once it's deployed, the work queue is empty and the next story can start in `update-evals`.
 

@@ -28,7 +28,7 @@ html.dark .content .diagram { border-color: rgb(255 255 255 / 0.1); }
   line-height: 1.4;
 }
 
-/* The overview's thumbnail floats beside the opening sections. */
+/* Diagrams are thumbnails that float beside the text. */
 .content .diagram.thumb {
   float: right;
   width: 13rem;
@@ -43,6 +43,8 @@ html.dark .content .diagram { border-color: rgb(255 255 255 / 0.1); }
 }
 .content .diagram.thumb figcaption { margin-top: 0.5rem; font-size: 0.8rem; }
 .content h2 { display: flow-root; }
+/* The legend of roles: a strip at its own size, not a link. */
+.content .diagram.key { margin: 1rem 0; max-width: 40rem; }
 @media (max-width: 860px) {
   .content .diagram.thumb { float: none; width: 11rem; margin: 1rem auto 1.5rem; }
 }

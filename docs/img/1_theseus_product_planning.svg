@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 414 889" width="414" height="889" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_tw:var(--pele-title-weight,bold);--_fm:var(--pele-font-mono,monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"><style><![CDATA[
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 340 907" width="340" height="907" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_tw:var(--pele-title-weight,bold);--_w:var(--pele-bold-weight,bold);--_fm:var(--pele-font-mono,monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"><style><![CDATA[
 /* @subsystem PlexTheme */
 /*
  * pele-plex.css — an IBM Plex theme for Pele (https://github.com/obsidianmd/pele)
@@ -251,13 +251,82 @@
   --plex-moved-halo: color-mix(in srgb, var(--plex-tone) var(--plex-tone-cluster-mix), var(--pele-bg));
 }
 .pele .pele-cluster-title > .pele-cluster-label {
-  fill: var(--plex-moved-title, var(--pele-muted));
+  fill: var(--plex-moved-title, var(--pele-fg));
 }
 .pele .pele-cluster-title > text:not(.pele-cluster-label) {
   stroke: var(--plex-moved-halo, color-mix(in srgb, var(--pele-surface-alt) 50%, var(--pele-bg)));
 }
 
-/* Per diagram: one line for each moved title of a toned subgraph, by its id. */
-.pele .pele-cluster-title[data-id="RS"] { --plex-tone: var(--pele-series-3); }
 
-]]></style><text class="pele-title" font-weight="var(--_tw)" text-anchor="middle" xml:space="preserve"><tspan x="207" y="25.6">Specs of Theseus - Product Planning</tspan></text><g class="pele-clusters"><g class="pele-cluster tone-1" data-id="Prod"><rect x="8" y="180" width="397.19" height="565" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="206.59" y="205.6" text-anchor="middle">Product Planning</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_PP_Start_PP_Prioritize_Ideas_0"><path d="M156.51,92C156.51,102.25 128.62,102.25 128.62,112.5L128.62,233"/><path class="pele-marker" d="M128.62,240L125.26,232L131.98,232Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_PP_Prioritize_Ideas_PP_Choose_Epic_0"><path d="M128.62,306L128.62,372"/><path class="pele-marker" d="M128.62,379L125.26,371L131.98,371Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_PP_Choose_Epic_PP_Break_Down_Epic_0"><path d="M198.04,427L198.04,493"/><path class="pele-marker" d="M198.04,500L194.68,492L201.4,492Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_PP_Break_Down_Epic_PP_Prioritize_Stories_0"><path d="M198.04,566L198.04,632"/><path class="pele-marker" d="M198.04,639L194.68,631L201.4,631Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_UE_Choose_Story_PP_Choose_Epic_0"><path d="M131.08,833L131.08,822.5C131.08,815.75 60.3,815.75 60.3,809L60.3,434"/><path class="pele-marker" d="M60.3,427L63.66,435L56.94,435Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_PP_Prioritize_Stories_UE_Choose_Story_0"><path d="M266.35,705L266.35,809C266.35,815.38 195.57,815.38 195.57,821.75L195.57,826"/><path class="pele-marker" d="M195.57,833L192.21,825L198.93,825Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Accept_PP_Prioritize_Stories_0"><path d="M306.77,92C306.77,102.25 334.66,102.25 334.66,112.5L334.66,632" stroke-dasharray="3 4"/><path class="pele-marker" d="M334.66,639L331.3,631L338.02,631Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_PP_Start_PP_Prioritize_Ideas_0"><rect x="107.49" y="122" width="42.24" height="21" rx="3" fill="var(--_bg)"/><text x="128.62" y="137.4" text-anchor="middle">Ideas</text></g><g class="pele-edge-label" data-id="L_PP_Prioritize_Ideas_PP_Choose_Epic_0"><rect x="75.22" y="328.5" width="106.78" height="21" rx="3" fill="var(--_bg)"/><text x="128.62" y="343.9" text-anchor="middle">Prioritized Work</text></g><g class="pele-edge-label" data-id="L_PP_Choose_Epic_PP_Break_Down_Epic_0"><rect x="180.42" y="449.5" width="35.23" height="21" rx="3" fill="var(--_bg)"/><text x="198.04" y="464.9" text-anchor="middle">Epic</text></g><g class="pele-edge-label" data-id="L_PP_Break_Down_Epic_PP_Prioritize_Stories_0"><rect x="172.25" y="588.5" width="51.57" height="21" rx="3" fill="var(--_bg)"/><text x="198.04" y="603.9" text-anchor="middle">Stories</text></g><g class="pele-edge-label" data-id="L_UE_Choose_Story_PP_Choose_Epic_0"><rect x="31.41" y="771" width="57.8" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="60.3" y="784.9">Empty</tspan><tspan x="60.3" y="802.9">Backlog</tspan></text></g><g class="pele-edge-label" data-id="L_PP_Prioritize_Stories_UE_Choose_Story_0"><rect x="231.23" y="771" width="70.23" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="266.35" y="784.9">Prioritized</tspan><tspan x="266.35" y="802.9">Backlog</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Accept_PP_Prioritize_Stories_0"><rect x="303.04" y="114.5" width="63.24" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="334.66" y="128.4">Rejected</tspan><tspan x="334.66" y="146.4">Story</tspan></text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect hidden hidden" data-id="PP_Start" transform="translate(156.51,68)"><rect x="-50.02" y="-24" width="100.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PP_Start</text></g><g class="pele-node pele-shape-rect hidden" data-id="UE_Choose_Story" transform="translate(163.33,857)"><rect x="-84.25" y="-24" width="168.5" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">UE_Choose_Story</text></g><g class="pele-node pele-shape-rect hidden" data-id="Acc_Accept" transform="translate(306.77,68)"><rect x="-60.24" y="-24" width="120.48" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Acc_Accept</text></g><g class="pele-node pele-shape-rect" data-id="PP_Prioritize_Ideas" transform="translate(128.62,273)"><rect x="-100.62" y="-33" width="201.23" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">🧑🏻‍🎨 🧑🏾‍⚖️ Prioritize</tspan><tspan x="0" y="16.1">Ideas</tspan></text></g><g class="pele-node pele-shape-rect" data-id="PP_Choose_Epic" transform="translate(128.62,403)"><rect x="-88.63" y="-24" width="177.26" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">🧑🏾‍⚖️ Choose Epic</text></g><g class="pele-node pele-shape-fr-rect tone-7" data-id="PP_Break_Down_Epic" transform="translate(198.04,533)"><rect x="-108.62" y="-33" width="217.25" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-100.62,-33V33M100.62,-33V33" fill="none" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">🧑🏾‍⚖️ 🧑🏼‍💻 🧞 Break</tspan><tspan x="0" y="16.1">Down Epic</tspan></text></g><g class="pele-node pele-shape-fr-rect tone-7" data-id="PP_Prioritize_Stories" transform="translate(266.35,672)"><rect x="-118.84" y="-33" width="237.68" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-110.84,-33V33M110.84,-33V33" fill="none" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">🧑🏾‍⚖️ 🧑🏼‍💻 🧞 Prioritize</tspan><tspan x="0" y="16.1">Stories</tspan></text></g></g></svg>
+/* ─── Owners ─────────────────────────────────────────────────────────────────────── */
+/* Specs of Theseus colours each activity by the role that owns it:
+     class A,B own-pm        PM          plum     🧭
+     class C own-design      Designer    amber    📐
+     class D own-dev         Developer   navy     🪚
+     class E own-agent       Agent       teal     🐙
+     class F own-auto        Automation  dashed outline, no fill   ⚙️
+     class Prod stage        a stage: a plain grey box, so the owners' colours stand out
+     class K key             a legend entry (docs/src/key.mmd)
+   An activity's label is its name in bold, then the roles' emoji, owner first:
+     A[["`**Choose Epic**
+         🧭`"]]
+   The fills are the same in light and dark mode, with white text. In dark mode the
+   outline is a lighter shade, so the box stands off the page. Every fill is at least
+   4.5:1 against white. */
+
+:root {
+  --own-pm-fill:     #6b2a68;
+  --own-pm-line:     #d88fd3;
+  --own-design-fill: #9a6a00;
+  --own-design-line: #f1c21b;
+  --own-dev-fill:    #0b3d91;
+  --own-dev-line:    #78a9ff;
+  --own-agent-fill:  #00585a;
+  --own-agent-line:  #3ddbd9;
+  --own-auto-line:   light-dark(#6f6f6f, #a8a8a8);
+  --own-stroke-width: 1.5px;
+}
+.pele .own-pm     { --own-fill: var(--own-pm-fill);     --own-line: var(--own-pm-line); }
+.pele .own-design { --own-fill: var(--own-design-fill); --own-line: var(--own-design-line); }
+.pele .own-dev    { --own-fill: var(--own-dev-fill);    --own-line: var(--own-dev-line); }
+.pele .own-agent  { --own-fill: var(--own-agent-fill);  --own-line: var(--own-agent-line); }
+
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) > :not(text, [fill="none"]) {
+  fill: var(--own-fill);
+}
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) > :not(text) {
+  stroke: light-dark(var(--own-fill), var(--own-line));
+  stroke-width: var(--own-stroke-width);
+}
+/* The side bars of a [[ ]] box, drawn as lines over the fill. */
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) > path[fill="none"] {
+  stroke: color-mix(in srgb, #fff 45%, var(--own-fill));
+}
+/* Solid white, not translucent: a translucent fill would fade the emoji too. */
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) .pele-label {
+  fill: #fff;
+}
+
+.pele .pele-node.own-auto > :not(text, [fill="none"]) {
+  fill: var(--pele-bg);
+}
+.pele .pele-node.own-auto > :not(text) {
+  stroke: var(--own-auto-line);
+  stroke-width: var(--own-stroke-width);
+  stroke-dasharray: 5 3;
+}
+
+.pele .pele-node.key .pele-label {
+  font-weight: var(--pele-bold-weight);
+}
+
+.pele .pele-cluster.stage > rect {
+  fill: var(--pele-surface);
+  fill-opacity: 1;
+  stroke: var(--pele-border);
+}
+.pele .pele-cluster.stage > .pele-cluster-label {
+  fill: var(--pele-fg);
+}
+
+]]></style><text class="pele-title" font-weight="var(--_tw)" text-anchor="middle" xml:space="preserve"><tspan x="170" y="25.6">Specs of Theseus - Product Planning</tspan></text><g class="pele-clusters"><g class="pele-cluster stage" data-id="Prod"><rect x="8" y="180" width="323.84" height="583" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="169.92" y="205.6" text-anchor="middle">Product Planning</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_PP_Start_PP_Prioritize_Ideas_0"><path d="M117.3,92C117.3,102.25 102.91,102.25 102.91,112.5L102.91,233"/><path class="pele-marker" d="M102.91,240L99.55,232L106.27,232Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_PP_Prioritize_Ideas_PP_Choose_Epic_0"><path d="M102.91,306L102.91,372"/><path class="pele-marker" d="M102.91,379L99.55,371L106.27,371Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_PP_Choose_Epic_PP_Break_Down_Epic_0"><path d="M117.37,445L117.37,453.97C117.37,459.73 162.59,459.73 162.59,465.5L162.59,511"/><path class="pele-marker" d="M162.59,518L159.23,510L165.95,510Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_PP_Break_Down_Epic_PP_Prioritize_Stories_0"><path d="M162.59,584L162.59,650"/><path class="pele-marker" d="M162.59,657L159.23,649L165.95,649Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_UE_Choose_Story_PP_Choose_Epic_0"><path d="M100.5,851L100.5,840.5C100.5,833.75 43.24,833.75 43.24,827L43.24,518C43.24,488 88.46,488 88.46,458L88.46,452"/><path class="pele-marker" d="M88.46,445L91.82,453L85.1,453Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_PP_Prioritize_Stories_UE_Choose_Story_0"><path d="M222.26,723L222.26,827C222.26,833.38 165,833.38 165,839.75L165,844"/><path class="pele-marker" d="M165,851L161.64,843L168.36,843Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Accept_PP_Prioritize_Stories_0"><path d="M267.55,92C267.55,102.25 281.94,102.25 281.94,112.5L281.94,650" stroke-dasharray="3 4"/><path class="pele-marker" d="M281.94,657L278.58,649L285.3,649Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_PP_Start_PP_Prioritize_Ideas_0"><rect x="81.79" y="122" width="42.24" height="21" rx="3" fill="var(--_bg)"/><text x="102.91" y="137.4" text-anchor="middle">Ideas</text></g><g class="pele-edge-label" data-id="L_PP_Prioritize_Ideas_PP_Choose_Epic_0"><rect x="49.52" y="328.5" width="106.78" height="21" rx="3" fill="var(--_bg)"/><text x="102.91" y="343.9" text-anchor="middle">Prioritized Work</text></g><g class="pele-edge-label" data-id="L_PP_Choose_Epic_PP_Break_Down_Epic_0"><rect x="144.97" y="467.5" width="35.23" height="21" rx="3" fill="var(--_bg)"/><text x="162.59" y="482.9" text-anchor="middle">Epic</text></g><g class="pele-edge-label" data-id="L_PP_Break_Down_Epic_PP_Prioritize_Stories_0"><rect x="136.8" y="606.5" width="51.57" height="21" rx="3" fill="var(--_bg)"/><text x="162.59" y="621.9" text-anchor="middle">Stories</text></g><g class="pele-edge-label" data-id="L_UE_Choose_Story_PP_Choose_Epic_0"><rect x="14.34" y="789" width="57.8" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="43.24" y="802.9">Empty</tspan><tspan x="43.24" y="820.9">Backlog</tspan></text></g><g class="pele-edge-label" data-id="L_PP_Prioritize_Stories_UE_Choose_Story_0"><rect x="187.15" y="789" width="70.23" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="222.26" y="802.9">Prioritized</tspan><tspan x="222.26" y="820.9">Backlog</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Accept_PP_Prioritize_Stories_0"><rect x="250.32" y="114.5" width="63.24" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="281.94" y="128.4">Rejected</tspan><tspan x="281.94" y="146.4">Story</tspan></text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect hidden hidden" data-id="PP_Start" transform="translate(117.3,68)"><rect x="-50.02" y="-24" width="100.03" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PP_Start</text></g><g class="pele-node pele-shape-rect hidden" data-id="UE_Choose_Story" transform="translate(132.75,875)"><rect x="-84.25" y="-24" width="168.5" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">UE_Choose_Story</text></g><g class="pele-node pele-shape-rect hidden" data-id="Acc_Accept" transform="translate(267.55,68)"><rect x="-60.24" y="-24" width="120.48" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Acc_Accept</text></g><g class="pele-node pele-shape-rect own-pm" data-id="PP_Prioritize_Ideas" transform="translate(102.91,273)"><rect x="-74.91" y="-33" width="149.82" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9" font-weight="var(--_w)">Prioritize Ideas</tspan><tspan x="0" y="16.1">🧭  ·  📐</tspan></text></g><g class="pele-node pele-shape-rect own-pm" data-id="PP_Choose_Epic" transform="translate(102.91,412)"><rect x="-66.46" y="-33" width="132.91" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9" font-weight="var(--_w)">Choose Epic</tspan><tspan x="0" y="16.1">🧭</tspan></text></g><g class="pele-node pele-shape-fr-rect own-pm" data-id="PP_Break_Down_Epic" transform="translate(162.59,551)"><rect x="-91.35" y="-33" width="182.7" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-83.35,-33V33M83.35,-33V33" fill="none" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9" font-weight="var(--_w)">Break Down Epic</tspan><tspan x="0" y="16.1">🧭  ·  🪚  ·  🐙</tspan></text></g><g class="pele-node pele-shape-fr-rect own-pm" data-id="PP_Prioritize_Stories" transform="translate(222.26,690)"><rect x="-89.58" y="-33" width="179.15" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-81.58,-33V33M81.58,-33V33" fill="none" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9" font-weight="var(--_w)">Prioritize Stories</tspan><tspan x="0" y="16.1">🧭  ·  🪚  ·  🐙</tspan></text></g></g></svg>

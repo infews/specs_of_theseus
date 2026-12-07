@@ -1,6 +1,7 @@
 # Subsystems
 
-Evals are what lasts. Subsystems are what gets regrown. A subsystem is a unit an agent could delete and regrow in one task: an interface with one or more units of implementation behind it.
+The project, product, or system is the main deliverable. But it is made up of subsystems - libraries, classes, or functions. 
+Subsystems can be updated, deleted and rewritten, or deleted and recombined with other subsystems. It's the evals that last.
 
 - **Small enough** to rewrite from its interface and checked by the evals within one story.
 - **Big enough** that its inside has room to be redesigned.
@@ -18,7 +19,7 @@ The list of subsystems is flat. Subsystems may depend on each other but never co
 
 ## Marking a Subsystem
 
-Put a one-line comment at the subsystem's entry point, in whatever syntax the language uses:
+The agent will put a one-line comment at the subsystem's entry point, in whatever syntax the language uses:
 
 ```ruby
 # @subsystem Orders

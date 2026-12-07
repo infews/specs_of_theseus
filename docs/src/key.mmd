@@ -1,0 +1,15 @@
+%% The legend for every diagram: one box per role, in its owner colour. It's shown
+%% on the overview page, above the Legend's notes. Not split; it has no subgraphs.
+flowchart LR
+    K_PM["🧭 PM"]
+    K_Design["📐 Designer"]
+    K_Dev["🪚 Developer"]
+    K_Agent["🐙 Agent"]
+    K_Auto["⚙️ Automation"]
+    K_PM ~~~ K_Design ~~~ K_Dev ~~~ K_Agent ~~~ K_Auto
+    class K_PM own-pm
+    class K_Design own-design
+    class K_Dev own-dev
+    class K_Agent own-agent
+    class K_Auto own-auto
+    class K_PM,K_Design,K_Dev,K_Agent,K_Auto key

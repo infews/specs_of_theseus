@@ -6,7 +6,7 @@ If a quality matters (a behavior, a performance target, a structural rule) it ha
 
 The idea comes from Chad Fowler's [Evaluations Are the Real Codebase](https://aicoding.leaflet.pub/3mb526js42k26): evaluations "encode what the system must do, independent of how any particular implementation does it." Each eval type is discussed below.
 
-## Writing evals
+## Writing Evals
 
 Each eval is written as an [EARS](https://alistairmavin.com/ears/) requirement with an ID:
 
@@ -15,12 +15,12 @@ Each eval is written as an [EARS](https://alistairmavin.com/ears/) requirement w
 - `CART-E2E-001`: When a shopper removes the last item, the system shall show an empty cart.
 ```
 
-The ID is `AREA-KIND-NNN`:
+The ID follows the format of `AREA-KIND-###`:
 
 - **AREA** is a product area, such as `CART` or `AUTH`, never a subsystem name. When subsystems get redrawn, the ID persists.
 - **KIND** is the kind of eval: `INV`, `CON`, `E2E` or `MON`.
 
-## Linking evals to tests
+## Linking Evals to Tests
 
 Whenever possible, an eval is checked by an executable test. The test is tagged with the eval's ID in a comment, in whatever syntax the language uses:
 
@@ -30,9 +30,9 @@ Whenever possible, an eval is checked by an executable test. The test is tagged 
 
 - **Eval tests live under the project's test directory**. Directories like `test/`, `spec/` or `tests/`
 - **Test names read as sentences.** Where tests are named with strings, as with `describe`/`it`, an eval ID in the name goes at the end: `it "shows an empty cart when the last item is removed (CART-E2E-001)"`.
-- **Eval tests are linked.** Every eval ID has at least one test, and every tagged test points to an eval that exists. A check in [Development](4-development.md) enforces both. The tag is also how an agent tells eval tests, which it must keep, from internal tests, which it may delete.
-- **Implementation is not linked.** Code is what gets deleted and regrown, and many evals span several subsystems. When an eval fails, its test leads to the code.
-- **Internal tests may cite an eval.** They are thrown away along with the code they test.
+- **Eval tests are linked.** Every eval ID has at least one test, and every tagged test points to an eval that exists. A check in [Development](4-development.md) enforces both. The tag is also how an agent tells eval tests, which it must keep, from internal tests, which it may delete or rewrite during Development.
+- **Implementation is not linked.** Implementation code is what gets deleted and regrown. Many evals span several subsystems. When an eval fails, its test leads to the code.
+- **Internal tests may cite an eval.** But during Development these tests can be thrown away along with the code they test.
 
 An eval that can't run as a test, such as a monitor that only exists in production, points to the monitor's configuration instead.
 
@@ -40,7 +40,7 @@ When a story removes functionality, its evals are retired and their tests delete
 
 ## Characterization
 
-Most evals describe behavior a story is adding, so their tests fail until Development makes them pass. Some describe behavior the system already has but nobody wrote down. Writing those is **characterizing** an area, and their tests are [characterization tests](https://en.wikipedia.org/wiki/Characterization_test), a term from Michael Feathers's [*Working Effectively with Legacy Code*](https://www.oreilly.com/library/view/working-effectively-with/0131177052/: 
+Most evals describe behavior a story is adding, so their tests fail until Development makes them pass. Some describe behavior the system already has but nobody wrote down. Writing those is **characterizing** an area, and their tests are [characterization tests](https://en.wikipedia.org/wiki/Characterization_test), a term from Michael Feathers's [*Working Effectively with Legacy Code*](https://www.oreilly.com/library/view/working-effectively-with/0131177052/): 
 - Run the code
 - Observe what it does
 - Write a test that expects exactly that (odd parts included).
@@ -53,7 +53,7 @@ Characterize stories come from [adopting an existing project](6_adopting.md), or
 
 ### Invariants
 
-Properties that must always hold, independent of how the system is built.
+Invariants must always hold, no matter the implementation.
 
 - Behavioral: "a balance never goes negative."
 - Structural: "the billing subsystem never depends on the UI."
@@ -61,7 +61,8 @@ Properties that must always hold, independent of how the system is built.
 Invariants are usually checked with property tests and architecture checks. 
 
 > Invariants are properties that hold regardless of implementation. 
-> --([Evaluations Are the Real Codebase](https://aicoding.leaflet.pub/3mb526js42k26)), Chad Fowler
+> 
+> -- [Evaluations Are the Real Codebase](https://aicoding.leaflet.pub/3mb526js42k26), Chad Fowler
 
 ### Contracts
 
@@ -71,9 +72,9 @@ Contracts *between subsystems* are not evals. They are internal tests the agent 
 
 Fowler draws the same line: tests at the system boundary "verify obligations the system owes the outside world," while tests at the implementation boundary live and die with the code ([Evaluations Are the Real Codebase](https://aicoding.leaflet.pub/3mb526js42k26)). [The Phoenix Primitives](https://aicoding.leaflet.pub/3mjfruwwuck2d) calls the shared contracts the "conservation layer."
 
-### End-to-end tests
+### End-to-end Tests
 
-Whole user flows through the running system, written from the story's acceptance criteria. These are the closest thing to what the product manager checks at Acceptance. Fowler calls them end-to-end behavioral checks: "The internal path doesn't matter" ([Evaluations Are the Real Codebase](https://aicoding.leaflet.pub/3mb526js42k26)).
+These tests run entire user flows through the running system, written to match the story's acceptance criteria. These are the closest thing to what the product manager checks at Acceptance. Fowler calls them end-to-end behavioral checks: "The internal path doesn't matter" ([Evaluations Are the Real Codebase](https://aicoding.leaflet.pub/3mb526js42k26)).
 
 ### Monitors
 

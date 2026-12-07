@@ -13,7 +13,7 @@ The stage has three steps, each a box in the Specs of Theseus diagram. In the fi
 
 Read `references/subsystems.md` for what a subsystem is, how they're marked, and extracting and folding back.
 
-## 1. Redesign System 🧞
+## 1. Redesign System 🐙
 
 Start from the story, its updated evals and their failing tests, and the current code. This step has three parts.
 
@@ -36,7 +36,7 @@ If nothing is worth regrowing, say so. The smallest change is a fine plan.
 
 The result is a plan for the redesigned subsystems and the tasks to get there.
 
-## 2. Add Tasks to Story 🧞
+## 2. Add Tasks to Story 🐙
 
 Write the plan as a plain checklist in the story's **Implementation Plan**. Each task:
 
@@ -46,7 +46,7 @@ Write the plan as a plain checklist in the story's **Implementation Plan**. Each
 
 Put a regrow's extraction or rewrite before the tasks that depend on it. Include marker moves in the task that moves the code.
 
-## 3. Review Tasks 🧑🏼‍💻 🧞
+## 3. Review Tasks 🪚 🐙
 
 Walk the developer through the plan: the smallest change, what (if anything) you chose to regrow and why, and the tasks. Check together that the tasks cover every eval in the story, are small enough, and come in a sensible order. Adjust from their feedback.
 

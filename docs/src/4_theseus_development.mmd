@@ -1,5 +1,5 @@
 ---
-title: Specs of Theseus - 🧑🏼‍💻 Development
+title: Specs of Theseus - 🪚 Development
 ---
 flowchart TD
 
@@ -8,33 +8,45 @@ flowchart TD
     RS_Review:::hidden
     Acc_Deploy:::hidden
 
-    subgraph Dev[🧑🏼‍💻#8194;Development]
-        Dev_Tag_Repo[🧞#8194;Tag Repo]
+    subgraph Dev[🪚#8194;Development]
+        Dev_Tag_Repo["`**Tag Repo**
+            🐙`"]
         Dev_Repo:::hidden
-        Dev_Pick_Task[🧞#8194;Pick Next Task]
-        Dev_Red_Green_Refactor[[🧞#8194;Red/Green/Refactor \n in Subsystems]]
-        Dev_Property_Tests[[🧞#8194;Migrate to \n Property Testing]]
-        Dev_Run_Evals[[🧞#8194;Run Full \n Eval Suite]]
-        Dev_Complete[🧞#8194;Complete Story]
-        Dev_Mutation_Tests[[🧞#8194;Run Mutation Tests]]
-        Dev_Checks[[🧞#8194;Run Controls \n & Checks]]
+        Dev_Pick_Task["`**Pick Next Task**
+            🐙`"]
+        Dev_Red_Green_Refactor[["`**Red/Green/Refactor**
+            **in Subsystems**
+            🐙`"]]
+        Dev_Property_Tests[["`**Migrate to**
+            **Property Testing**
+            🐙`"]]
+        Dev_Run_Evals[["`**Run Full**
+            **Eval Suite**
+            🐙`"]]
+        Dev_Complete["`**Complete Story**
+            🐙`"]
+        Dev_Mutation_Tests[["`**Run Mutation Tests**
+            🐙`"]]
+        Dev_Checks[["`**Run Controls**
+            **& Checks**
+            🐙`"]]
     end
 
     RS_Review --> |Story with \n Tasks| Dev_Pick_Task
     Dev_Run_Evals-->|Passing Evals|Dev_Pick_Task
     Dev_Pick_Task-->|Task|Dev_Red_Green_Refactor
     Dev_Red_Green_Refactor-->|Subsystems \n Code & Tests|Dev_Property_Tests
-    Dev_Property_Tests-->|Failing \n Property Tests|Dev_Red_Green_Refactor
+    Dev_Property_Tests-.->|Failing \n Property Tests|Dev_Red_Green_Refactor
     Dev_Property_Tests-->|Subsystems \n Code & Tests|Dev_Run_Evals
-    Dev_Run_Evals-->|Failing Evals|Dev_Red_Green_Refactor
+    Dev_Run_Evals-.->|Failing Evals|Dev_Red_Green_Refactor
     Dev_Pick_Task-->|Empty \n Task List|Dev_Complete
     Dev_Complete-->|Story's \n Subsystems|Dev_Mutation_Tests
-    Dev_Mutation_Tests-->|Survivors|Dev_Red_Green_Refactor
+    Dev_Mutation_Tests-.->|Survivors|Dev_Red_Green_Refactor
     Dev_Mutation_Tests-->|Subsystems \n Code & Tests|Dev_Checks
-    Dev_Checks-->|Failing Checks|Dev_Red_Green_Refactor
+    Dev_Checks-.->|Failing Checks|Dev_Red_Green_Refactor
     Dev_Checks-->|Passing Checks|Dev_Tag_Repo
     Dev_Repo-->|Code|Dev_Tag_Repo
-    Dev_Tag_Repo-->|Tagged \n Story|Acc_Deploy
+    Dev_Tag_Repo-->|Code \n Tagged \n in Repo|Acc_Deploy
 
-    class Dev_Pick_Task,Dev_Red_Green_Refactor,Dev_Property_Tests,Dev_Run_Evals,Dev_Complete,Dev_Mutation_Tests,Dev_Checks,Dev_Tag_Repo tone-6
-    class Dev tone-8
+    class Dev_Tag_Repo,Dev_Pick_Task,Dev_Red_Green_Refactor,Dev_Property_Tests,Dev_Run_Evals,Dev_Complete,Dev_Mutation_Tests,Dev_Checks own-agent
+    class Dev stage

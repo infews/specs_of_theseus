@@ -6,9 +6,9 @@
      loads them. Its rules are all scoped to .pele, apart from --pele-/--plex-
      variables on :root and a .hidden utility, neither of which the site uses.
 
-     Clicking a diagram opens the SVG file full size. On the overview the full
-     diagram is too tall to read in place, so it's a thumbnail beside the text that
-     opens in a new tab. */ -}}
+     Every diagram is a thumbnail that floats beside the text; clicking it opens the
+     SVG file full size in a new tab. The legend of roles (img/key.svg) is small
+     enough to read in place, so it's never a thumbnail or a link. */ -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $src := .Destination -}}
 {{- if not $u.IsAbs }}{{ $src = relURL (strings.TrimPrefix "./" $u.Path) }}{{ end -}}
@@ -35,17 +35,18 @@
     {{- warnf "%s: missing diagram %s" $.PageInner.File.Path $.Destination -}}
   {{- end -}}
 {{- end -}}
+{{- $isKey := eq (path.Base $u.Path) "key.svg" -}}
 {{- $link := "" -}}
-{{- if and $svg .PageInner.IsHome -}}
-  {{- $link = printf `<a href="%s" target="_blank" rel="noopener" title="Open the full diagram in a new tab">%s<span>Open full diagram ↗</span></a>` $src $svg -}}
+{{- if and $svg $isKey -}}
+  {{- $link = $svg -}}
 {{- else if $svg -}}
-  {{- $link = printf `<a href="%s" title="Open the diagram full size">%s</a>` $src $svg -}}
+  {{- $link = printf `<a href="%s" target="_blank" rel="noopener" title="Open the full diagram in a new tab">%s<span>Open full diagram ↗</span></a>` $src $svg -}}
 {{- end -}}
 {{- /* A diagram on a line of its own becomes a figure, with the image's title
      (the quoted text after the path) as its caption. hugo.toml stops such images being
      wrapped in a paragraph, which can't hold a figure. */ -}}
 {{- if and $svg .IsBlock -}}
-<figure class="diagram{{ if .PageInner.IsHome }} thumb{{ end }}">
+<figure class="diagram {{ if $isKey }}key{{ else }}thumb{{ end }}">
   {{- $link | safeHTML -}}
   {{- with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end -}}
 </figure>

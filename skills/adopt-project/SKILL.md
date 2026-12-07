@@ -13,7 +13,7 @@ You work with a developer throughout. The product manager joins to write the ado
 
 **Say which skill is running.** Start by telling the person: "**Specs of Theseus — Adopting an Existing Project** (`theseus:adopt-project`)", and the story or epic you're on. Say so again whenever you hand off to another skill, naming it.
 
-## 1. Survey Project 🧑🏼‍💻 🧞
+## 1. Survey Project 🪚 🐙
 
 Build a picture of what the system promises and what already protects it. Read the code, not just the README.
 
@@ -26,15 +26,15 @@ Build a picture of what the system promises and what already protects it. Read t
 
 Write the survey up for the developer: the areas, their edges, existing coverage, and gaps. Agree on the areas before going on.
 
-## 2. Record Tools 🧑🏼‍💻 🧞
+## 2. Record Tools 🪚 🐙
 
 Add a command for each Development step to the project's `CLAUDE.md` or `AGENTS.md`: tests, property testing, mutation testing, controls and checks, the full eval suite. Where a step has no tool, raise an issue proposing one; the developer decides. See `references/working-agreements.md`.
 
-## 3. Mark Subsystems 🧞
+## 3. Mark Subsystems 🐙
 
 Add `@subsystem` markers at the entry points the survey found — one per command, controller, or job handler — and for any clearly shared code. This is the only step that touches source files, and it adds comments only: don't move code, restructure anything, or change behavior. You're labeling what exists. Run the existing tests afterwards to show nothing changed. See `references/subsystems.md`.
 
-## 4. Write Adoption Epic 🧑🏾‍⚖️ 🧑🏼‍💻 🧞
+## 4. Write Adoption Epic 🧭 🪚 🐙
 
 Write it with the product manager and developer, from the survey's product areas and edges and the subsystems you marked. Write the epic as `product-planning` writes any epic — it sets up `docs/epics/` if the project has none (layout in `references/project-layout.md`). Write an epic, "Adopt Specs of Theseus", with one Characterize story per product area: "Characterize the cart", "Characterize checkout". To characterize an area is to write evals and tests for what it does today — see "Characterization" in `references/evals.md`.
 

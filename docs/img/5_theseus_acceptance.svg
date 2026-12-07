@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 557 762" width="557" height="762" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_tw:var(--pele-title-weight,bold);--_fm:var(--pele-font-mono,monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"><style><![CDATA[
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 566 834" width="566" height="834" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_tw:var(--pele-title-weight,bold);--_w:var(--pele-bold-weight,bold);--_fm:var(--pele-font-mono,monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart"><style><![CDATA[
 /* @subsystem PlexTheme */
 /*
  * pele-plex.css — an IBM Plex theme for Pele (https://github.com/obsidianmd/pele)
@@ -251,13 +251,82 @@
   --plex-moved-halo: color-mix(in srgb, var(--plex-tone) var(--plex-tone-cluster-mix), var(--pele-bg));
 }
 .pele .pele-cluster-title > .pele-cluster-label {
-  fill: var(--plex-moved-title, var(--pele-muted));
+  fill: var(--plex-moved-title, var(--pele-fg));
 }
 .pele .pele-cluster-title > text:not(.pele-cluster-label) {
   stroke: var(--plex-moved-halo, color-mix(in srgb, var(--pele-surface-alt) 50%, var(--pele-bg)));
 }
 
-/* Per diagram: one line for each moved title of a toned subgraph, by its id. */
-.pele .pele-cluster-title[data-id="RS"] { --plex-tone: var(--pele-series-3); }
 
-]]></style><text class="pele-title" font-weight="var(--_tw)" text-anchor="middle" xml:space="preserve"><tspan x="278.5" y="25.6">Specs of Theseus - Acceptance</tspan></text><g class="pele-clusters"><g class="pele-cluster tone-5" data-id="Acceptance"><rect x="217.09" y="180" width="323.2" height="420" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="378.69" y="205.6" text-anchor="middle">Acceptance</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_Acc_Accept_PP_Prioritize_Stories_0"><path d="M310.07,424L310.07,699" stroke-dasharray="3 4"/><path class="pele-marker" d="M310.07,706L306.71,698L313.43,698Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Deploy_UE_Choose_Story_0"><path d="M297.9,288C297.9,332 237.09,332 237.09,376L237.09,600C237.09,610.25 92.25,610.25 92.25,620.5L92.25,699"/><path class="pele-marker" d="M92.25,706L88.89,698L95.61,698Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Dev_Tag_Repo_Acc_Deploy_0"><path d="M306.07,92L306.07,233"/><path class="pele-marker" d="M306.07,240L302.71,232L309.43,232Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Deploy_Acc_Accept_0"><path d="M314.25,288C314.25,298.25 375.06,298.25 375.06,308.5L375.06,369"/><path class="pele-marker" d="M375.06,376L371.7,368L378.42,368Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Accept_Acc_Release_0"><path d="M432.8,424L432.8,505"/><path class="pele-marker" d="M432.8,512L429.44,504L436.16,504Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Release_Acc_Stop_0"><path d="M432.8,560L432.8,678.5C432.8,686.19 495.89,686.19 495.89,693.88L495.89,699"/><path class="pele-marker" d="M495.89,706L492.53,698L499.25,698Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_Acc_Accept_PP_Prioritize_Stories_0"><rect x="278.45" y="631.5" width="63.24" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="310.07" y="645.4">Rejected</tspan><tspan x="310.07" y="663.4">Story</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Deploy_UE_Choose_Story_0"><rect x="67.23" y="622.5" width="50.03" height="54" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="92.25" y="636.4">Empty</tspan><tspan x="92.25" y="654.4">Work</tspan><tspan x="92.25" y="672.4">Queue</tspan></text></g><g class="pele-edge-label" data-id="L_Dev_Tag_Repo_Acc_Deploy_0"><rect x="278.33" y="114.5" width="55.47" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="306.07" y="128.4">Tagged</tspan><tspan x="306.07" y="146.4">Story</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Deploy_Acc_Accept_0"><rect x="343.43" y="310.5" width="63.24" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="375.06" y="324.4">Working</tspan><tspan x="375.06" y="342.4">Software</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Accept_Acc_Release_0"><rect x="399.62" y="446.5" width="66.37" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="432.8" y="460.4">Accepted</tspan><tspan x="432.8" y="478.4">Story</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Release_Acc_Stop_0"><rect x="373.56" y="639" width="118.47" height="21" rx="3" fill="var(--_bg)"/><text x="432.8" y="654.4" text-anchor="middle">New Functionality</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect hidden" data-id="PP_Prioritize_Stories" transform="translate(310.07,730)"><rect x="-93.58" y="-24" width="187.15" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PP_Prioritize_Stories</text></g><g class="pele-node pele-shape-rect hidden" data-id="UE_Choose_Story" transform="translate(92.25,730)"><rect x="-84.25" y="-24" width="168.5" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">UE_Choose_Story</text></g><g class="pele-node pele-shape-rect hidden" data-id="Dev_Tag_Repo" transform="translate(306.07,68)"><rect x="-74.02" y="-24" width="148.05" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Dev_Tag_Repo</text></g><g class="pele-node pele-shape-rect hidden hidden" data-id="Acc_Stop" transform="translate(495.89,730)"><rect x="-52.24" y="-24" width="104.48" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Acc_Stop</text></g><g class="pele-node pele-shape-fr-rect" data-id="Acc_Deploy" transform="translate(306.07,264)"><rect x="-60.18" y="-24" width="120.35" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-52.18,-24V24M52.18,-24V24" fill="none" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">⚙ Deploy</text></g><g class="pele-node pele-shape-fr-rect" data-id="Acc_Accept" transform="translate(375.06,400)"><rect x="-109.97" y="-24" width="219.94" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-101.97,-24V24M101.97,-24V24" fill="none" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">🧑🏾‍⚖️ Accept or Reject</text></g><g class="pele-node pele-shape-fr-rect" data-id="Acc_Release" transform="translate(432.8,536)"><rect x="-87.49" y="-24" width="174.98" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-79.49,-24V24M79.49,-24V24" fill="none" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">🧑🏾‍⚖️ ⚙ Release</text></g></g></svg>
+/* ─── Owners ─────────────────────────────────────────────────────────────────────── */
+/* Specs of Theseus colours each activity by the role that owns it:
+     class A,B own-pm        PM          plum     🧭
+     class C own-design      Designer    amber    📐
+     class D own-dev         Developer   navy     🪚
+     class E own-agent       Agent       teal     🐙
+     class F own-auto        Automation  dashed outline, no fill   ⚙️
+     class Prod stage        a stage: a plain grey box, so the owners' colours stand out
+     class K key             a legend entry (docs/src/key.mmd)
+   An activity's label is its name in bold, then the roles' emoji, owner first:
+     A[["`**Choose Epic**
+         🧭`"]]
+   The fills are the same in light and dark mode, with white text. In dark mode the
+   outline is a lighter shade, so the box stands off the page. Every fill is at least
+   4.5:1 against white. */
+
+:root {
+  --own-pm-fill:     #6b2a68;
+  --own-pm-line:     #d88fd3;
+  --own-design-fill: #9a6a00;
+  --own-design-line: #f1c21b;
+  --own-dev-fill:    #0b3d91;
+  --own-dev-line:    #78a9ff;
+  --own-agent-fill:  #00585a;
+  --own-agent-line:  #3ddbd9;
+  --own-auto-line:   light-dark(#6f6f6f, #a8a8a8);
+  --own-stroke-width: 1.5px;
+}
+.pele .own-pm     { --own-fill: var(--own-pm-fill);     --own-line: var(--own-pm-line); }
+.pele .own-design { --own-fill: var(--own-design-fill); --own-line: var(--own-design-line); }
+.pele .own-dev    { --own-fill: var(--own-dev-fill);    --own-line: var(--own-dev-line); }
+.pele .own-agent  { --own-fill: var(--own-agent-fill);  --own-line: var(--own-agent-line); }
+
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) > :not(text, [fill="none"]) {
+  fill: var(--own-fill);
+}
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) > :not(text) {
+  stroke: light-dark(var(--own-fill), var(--own-line));
+  stroke-width: var(--own-stroke-width);
+}
+/* The side bars of a [[ ]] box, drawn as lines over the fill. */
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) > path[fill="none"] {
+  stroke: color-mix(in srgb, #fff 45%, var(--own-fill));
+}
+/* Solid white, not translucent: a translucent fill would fade the emoji too. */
+.pele .pele-node:is(.own-pm, .own-design, .own-dev, .own-agent) .pele-label {
+  fill: #fff;
+}
+
+.pele .pele-node.own-auto > :not(text, [fill="none"]) {
+  fill: var(--pele-bg);
+}
+.pele .pele-node.own-auto > :not(text) {
+  stroke: var(--own-auto-line);
+  stroke-width: var(--own-stroke-width);
+  stroke-dasharray: 5 3;
+}
+
+.pele .pele-node.key .pele-label {
+  font-weight: var(--pele-bold-weight);
+}
+
+.pele .pele-cluster.stage > rect {
+  fill: var(--pele-surface);
+  fill-opacity: 1;
+  stroke: var(--pele-border);
+}
+.pele .pele-cluster.stage > .pele-cluster-label {
+  fill: var(--pele-fg);
+}
+
+]]></style><text class="pele-title" font-weight="var(--_tw)" text-anchor="middle" xml:space="preserve"><tspan x="283" y="25.6">Specs of Theseus - Acceptance</tspan></text><g class="pele-clusters"><g class="pele-cluster stage" data-id="Acceptance"><rect x="227.51" y="198" width="255.49" height="474" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-cluster-label" fill="var(--_m)" x="355.25" y="223.6" text-anchor="middle">Acceptance</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge" data-id="L_Acc_Accept_PP_Prioritize_Stories_0"><path d="M310.07,478L310.07,771" stroke-dasharray="3 4"/><path class="pele-marker" d="M310.07,778L306.71,770L313.43,770Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Deploy_UE_Choose_Story_0"><path d="M298.07,324C298.07,368 247.51,368 247.51,412L247.51,672C247.51,682.25 92.25,682.25 92.25,692.5L92.25,771"/><path class="pele-marker" d="M92.25,778L88.89,770L95.61,770Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Dev_Tag_Repo_Acc_Deploy_0"><path d="M306.07,92L306.07,251"/><path class="pele-marker" d="M306.07,258L302.71,250L309.43,250Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Deploy_Acc_Accept_0"><path d="M314.07,324C314.07,334.25 364.64,334.25 364.64,344.5L364.64,405"/><path class="pele-marker" d="M364.64,412L361.28,404L368,404Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Accept_Acc_Release_0"><path d="M406.76,478L406.76,559"/><path class="pele-marker" d="M406.76,566L403.4,558L410.12,558Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge" data-id="L_Acc_Release_Acc_Stop_0"><path d="M406.76,632L406.76,672C406.76,682.25 495.89,682.25 495.89,692.5L495.89,771"/><path class="pele-marker" d="M495.89,778L492.53,770L499.25,770Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="L_Acc_Accept_PP_Prioritize_Stories_0"><rect x="278.45" y="703.5" width="63.24" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="310.07" y="717.4">Rejected</tspan><tspan x="310.07" y="735.4">Story</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Deploy_UE_Choose_Story_0"><rect x="67.23" y="694.5" width="50.03" height="54" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="92.25" y="708.4">Empty</tspan><tspan x="92.25" y="726.4">Work</tspan><tspan x="92.25" y="744.4">Queue</tspan></text></g><g class="pele-edge-label" data-id="L_Dev_Tag_Repo_Acc_Deploy_0"><rect x="277.95" y="114.5" width="56.24" height="54" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="306.07" y="128.4">Code</tspan><tspan x="306.07" y="146.4">Tagged</tspan><tspan x="306.07" y="164.4">in Repo</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Deploy_Acc_Accept_0"><rect x="333.01" y="346.5" width="63.24" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="364.64" y="360.4">Working</tspan><tspan x="364.64" y="378.4">Software</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Accept_Acc_Release_0"><rect x="373.57" y="500.5" width="66.37" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="406.76" y="514.4">Accepted</tspan><tspan x="406.76" y="532.4">Story</tspan></text></g><g class="pele-edge-label" data-id="L_Acc_Release_Acc_Stop_0"><rect x="436.65" y="711" width="118.47" height="21" rx="3" fill="var(--_bg)"/><text x="495.89" y="726.4" text-anchor="middle">New Functionality</text></g></g><g class="pele-nodes"><g class="pele-node pele-shape-rect hidden" data-id="PP_Prioritize_Stories" transform="translate(310.07,802)"><rect x="-93.58" y="-24" width="187.15" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">PP_Prioritize_Stories</text></g><g class="pele-node pele-shape-rect hidden" data-id="UE_Choose_Story" transform="translate(92.25,802)"><rect x="-84.25" y="-24" width="168.5" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">UE_Choose_Story</text></g><g class="pele-node pele-shape-rect hidden" data-id="Dev_Tag_Repo" transform="translate(306.07,68)"><rect x="-74.02" y="-24" width="148.05" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Dev_Tag_Repo</text></g><g class="pele-node pele-shape-rect hidden hidden" data-id="Acc_Stop" transform="translate(495.89,802)"><rect x="-52.24" y="-24" width="104.48" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Acc_Stop</text></g><g class="pele-node pele-shape-fr-rect own-auto" data-id="Acc_Deploy" transform="translate(306.07,291)"><rect x="-52.67" y="-33" width="105.34" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-44.67,-33V33M44.67,-33V33" fill="none" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9" font-weight="var(--_w)">Deploy</tspan><tspan x="0" y="16.1">⚙️</tspan></text></g><g class="pele-node pele-shape-fr-rect own-pm" data-id="Acc_Accept" transform="translate(364.64,445)"><rect x="-89.13" y="-33" width="178.26" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-81.13,-33V33M81.13,-33V33" fill="none" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9" font-weight="var(--_w)">Accept or Reject</tspan><tspan x="0" y="16.1">🧭</tspan></text></g><g class="pele-node pele-shape-fr-rect own-pm" data-id="Acc_Release" transform="translate(406.76,599)"><rect x="-56.24" y="-33" width="112.48" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/><path d="M-48.24,-33V33M48.24,-33V33" fill="none" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9" font-weight="var(--_w)">Release</tspan><tspan x="0" y="16.1">🧭  ·  ⚙️</tspan></text></g></g></svg>

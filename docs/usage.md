@@ -1,6 +1,6 @@
 # Usage
 
-Specs of Theseus ships as a Claude Code plugin called `theseus`, with a skill for each stage. You work with Claude the usual way, in plain words. The skills tell 🧞 the agent what to do at each step, and make it stop wherever a person decides.
+Specs of Theseus ships as a Claude Code plugin called `theseus`, with a skill for each stage. You work with Claude the usual way, in plain words. The skills tell 🐙 the agent what to do at each step, and make it stop wherever a person decides.
 
 ## Install
 
@@ -59,7 +59,7 @@ claude plugin update theseus@specs-of-theseus
 
 ## Getting Going
 
-**A new project:** start with Product Planning. 🧑🏾‍⚖️ The product manager chooses the first epic. Then can work with Claude to write it up and break it into stories.
+**A new project:** start with Product Planning. 🧭 The product manager chooses the first epic. Then can work with Claude to write it up and break it into stories.
 
 **An existing project with code but no evals:** say "adopt this project". The `adopt-project` skill surveys the code, records the project's tools, marks subsystems, and writes an adoption epic with the product manager. See [Adopting an Existing Project](6_adopting.md).
 
@@ -67,13 +67,13 @@ claude plugin update theseus@specs-of-theseus
 
 ## A Story, Start to Finish
 
-| Step | You say | 🧞 The agent | It stops for |
+| Step | You say | 🐙 The agent | It stops for |
 | --- | --- | --- | --- |
-| Plan | "Break down the checkout epic." | Drafts small stories with Gherkin acceptance criteria and proposes an order. | 🧑🏾‍⚖️ The product manager to edit and rank the stories. |
-| Update Evals | "What's next?" | Takes the top story, writes or changes its evals as EARS requirements, and writes a failing test for each. | 🧑🏼‍💻 The developer to review the evals and tests. |
-| Redesign System | "Plan it." | Plans the smallest change, looks for a subsystem worth regrowing, and writes tasks. | 🧑🏼‍💻 The developer to review the tasks. |
-| Development | "Go." | Works through the tasks test-first, runs the full eval suite, mutation tests and checks, then tags the story `story/<epic>/<story>`. | Nothing, unless it raises an issue. 🧑🏼‍💻 The developer oversees. |
-| Acceptance | n/a| n/a | 🧑🏾‍⚖️ The product manager accepts or rejects the story on working software according to team practices. |
+| Plan | "Break down the checkout epic." | Drafts small stories with Gherkin acceptance criteria and proposes an order. | 🧭 The product manager to edit and rank the stories. |
+| Update Evals | "What's next?" | Takes the top story, writes or changes its evals as EARS requirements, and writes a failing test for each. | 🪚 The developer to review the evals and tests. |
+| Redesign System | "Plan it." | Plans the smallest change, looks for a subsystem worth regrowing, and writes tasks. | 🪚 The developer to review the tasks. |
+| Development | "Go." | Works through the tasks test-first, runs the full eval suite, mutation tests and checks, then tags the story `story/<epic>/<story>`. | Nothing, unless it raises an issue. 🪚 The developer oversees. |
+| Acceptance | n/a| n/a | 🧭 The product manager accepts or rejects the story on working software according to team practices. |
 
 If the product manager rejects a story, tell Claude why ("the product manager rejected the login story: it should remember the email"). It goes back to Product Planning to be re-ranked, and usually its evals get fixed.
 

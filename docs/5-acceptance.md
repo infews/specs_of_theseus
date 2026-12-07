@@ -1,29 +1,39 @@
 # Acceptance
 
-![Acceptance](img/5_theseus_acceptance.svg)
+## Why
 
-**Why:** A story isn't done until a person has seen it working. Deploying every tagged story keeps the gap between "built" and "accepted" short.
+A story isn't done until a person has seen it working. Deploying every tagged story keeps the gap between "built" and "accepted" short.
 
-**Who:** ⚙ automation deploys. 🧑🏾‍⚖️ the product manager accepts or rejects, and releases with ⚙ automation.
+## Who
 
-**In:** A tagged story.
+Automation ⚙️deploys. The product manager 🧭 accepts or rejects, and releases with further️ automation.
 
-**Out:** New functionality in users' hands, or a rejected story sent back to [Product Planning](1-product-planning.md).
+## Input
+
+A repo with SHA tagged with the completed story title.  
+
+## Out
+
+New functionality in users' hands, or a rejected story sent back to [Product Planning](1-product-planning.md).
 
 ## How
 
-1. **Deploy** ⚙ — when a story tag appears, ship that commit to an environment where it can be tried. Untagged commits are never deployed. Signal that the work queue is empty, so the next story is [chosen](2-update-evals.md).
-2. **Accept or Reject** 🧑🏾‍⚖️ — the product manager tries the working software against the story's acceptance criteria and accepts or rejects it.
-3. **Release** 🧑🏾‍⚖️ ⚙ — accepted stories go out to users.
+![Acceptance](img/5_theseus_acceptance.svg)
 
-A rejected story goes back to Prioritize Stories. Usually it means the evals didn't capture what the product manager requested. Fix the evals, not just the code. When a story is rejected:
+1. **Deploy** ⚙️: when a story tag appears, ship that commit to an environment where it can be exercised. Untagged commits are never deployed. Signal that the work queue is empty, so that the next story is [chosen](2-update-evals.md).
+2. **Accept or Reject** 🧭: the product manager tries the working software against the story's acceptance criteria and accepts or rejects it.
+3. **Release** 🧭 ⚙️: accepted stories go out to users.
+
+A rejected story goes back to Prioritize Stories. Usually it means the evals didn't capture what the product manager requested. Fix the evals, not just the code. 
+
+When a story is rejected:
 
 - It goes back into the backlog
 - Its story tag is deleted
 - Its EARS Specifications and Implementation Plan are emptied
 - The story adds a note says why it was rejected
 
-When the story is reprioritized and started, it runs through the stages again and is tagged again when it's green.
+When the story is reprioritized and started, it runs through the stages again and is re-tagged when it's green.
 
 ## Your Team's Process
 

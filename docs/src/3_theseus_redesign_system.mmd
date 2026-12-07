@@ -9,9 +9,12 @@ flowchart TD
     Dev_Pick_Task:::hidden
 
     subgraph RS[Redesign System]
-        RS_Redesign[[🧞#8194;Redesign System]]
-        RS_Add_Tasks[[🧞#8194;Add Tasks to Story]]
-        RS_Review[[🧑🏼‍💻 🧞#8194;Review Tasks]]
+        RS_Redesign[["`**Redesign System**
+            🐙`"]]
+        RS_Add_Tasks[["`**Add Tasks to Story**
+            🐙`"]]
+        RS_Review[["`**Review Tasks**
+            🪚  ·  🐙`"]]
         RS_Repo:::hidden
     end
 
@@ -22,8 +25,9 @@ flowchart TD
     RS_Redesign-->|Redesigned \n Subsystems \n Plan|RS_Add_Tasks
     RS_Redesign-->|Story|RS_Add_Tasks
     RS_Add_Tasks-->|Story with \n Tasks|RS_Review
+    RS_Review-.->|Requested \n Changes|RS_Redesign
     RS_Review --> |Story with \n Tasks| Dev_Pick_Task
 
-    class RS_Review tone-7
-    class RS_Redesign,RS_Add_Tasks tone-6
-    class RS tone-3
+    class RS_Review own-dev
+    class RS_Redesign,RS_Add_Tasks own-agent
+    class RS stage

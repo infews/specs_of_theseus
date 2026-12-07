@@ -13,17 +13,17 @@ Your job is to make the PM's decisions easier and better informed — not to mak
 
 Read `references/project-layout.md` for the epic and story templates and where the files go. If the project has no `docs/epics/` yet, create it, with an empty `0000-epics.md`, the first time you write anything down.
 
-## 1. Prioritize Ideas 🧑🏻‍🎨 🧑🏾‍⚖️
+## 1. Prioritize Ideas 🧭 📐
 
 The designer and the product manager rank ideas into prioritized work — epics, each a body of work that can be released to customers at once. Their order is the order of `docs/epics/0000-epics.md`.
 
 This step is theirs. Don't rank ideas or suggest an order. If they ask, you can write down what they decide: add an entry to `0000-epics.md` for each new epic, in their order.
 
-## 2. Choose Epic 🧑🏾‍⚖️
+## 2. Choose Epic 🧭
 
 The product manager picks the next epic to break down. This step is also theirs; it's a business decision. Work comes here when Update Evals finds the backlog empty — tell the PM the backlog is empty and wait for their choice.
 
-## 3. Break Down Epic 🧑🏾‍⚖️ 🧑🏼‍💻 🧞
+## 3. Break Down Epic 🧭 🪚 🐙
 
 Now you work with the PM and developers.
 
@@ -79,7 +79,7 @@ Re-slice any story that fails. If an epic can't be sliced so that every story pa
 
 Present all the proposed stories to the PM and developers before writing the files. They may split, merge, reorder or cut. Then create them in `docs/epics/<epic>/`, numbered in steps of 10, and link each from the epic's **Resulting Stories**.
 
-## 4. Prioritize Stories 🧑🏾‍⚖️ 🧑🏼‍💻 🧞
+## 4. Prioritize Stories 🧭 🪚 🐙
 
 Order the stories into the backlog with the PM. Story numbers are the order within an epic. Suggest an order — risky or foundational stories early, dependencies before the stories that need them — and say why. The PM decides. The prioritized backlog goes to Update Evals (`theseus:update-evals`).
 
